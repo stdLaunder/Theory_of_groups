@@ -1,0 +1,671 @@
+% !TeX root = ../main.tex
+\chapter{Основные понятия теории групп}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Повторение изученного}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{definition}
+    \emph{Группой} называется множество $G$ с бинарной операцией
+    $\cdot \colon G\times G \to G$, удовлетворяющей следующим условиям.
+    \begin{enumerate}
+        \item (Ассоциативность) Для любых $a,b,c\in G$ выполнено $a(bc)=(ab)c$.
+        \item (Нейтральный элемент) Существует $e\in G$ такой, что $ae=ea=a$
+            для всякого $a\in G$.
+        \item (Обратный элемент) Для всякого $a\in G$ существует $b\in G$
+            такой, что $ab=ba=e$.
+    \end{enumerate}
+    Обратный к $a$ элемент обозначается $a^{-1}$.
+\end{definition}
+\begin{deferreddetail}[Группа как категория]{category:group}
+    Группу можно также рассматривать как категорию из одного объекта, 
+    в которой элементы группы - морфизмы этой категории. Такую категорию обозначают $\mathbf BG$\\
+    Также можно рассматривать категорию где класс объектов - класс групп, а
+    морфизмы - гомоморфизмы групп. Такую Категорию обозначают $\mathbf{GRP}$.
+\end{deferreddetail}
+\begin{proposition}
+    Нейтральный элемент в группе единственен. У каждого элемента группы
+    есть ровно один обратный.
+\end{proposition}
+\begin{proof}
+    Если $e$ и $e'$ нейтральны, то $e=ee'=e'$.
+    Если $b$ и $c$ обратны к $a$, то $b=b(ac)=(ba)c=c$.
+\end{proof}
+
+\begin{definition}
+    \emph{Порядком группы} $G$ называется мощность множества $G$.
+    Обозначение~--- $\abs{G}$.
+\end{definition}
+
+\begin{definition}
+    \emph{Порядком элемента} $a\in G$ называется наименьшее положительное
+    целое число $n$, для которого $a^n=e$. Если такого числа нет, порядок
+    $a$ полагают равным $\infty$. Обозначение~--- $\operatorname{ord} a$.
+\end{definition}
+
+\begin{definition}
+    \emph{Подгруппой} группы $G$ называется непустое подмножество
+    $H\subseteq G$, замкнутое относительно умножения и взятия обратного:
+    $ab\in H$ для любых $a,b\in H$ и $a^{-1}\in H$ для всякого $a\in H$.
+    Множество $H$ само является группой с той же операцией.
+    Обозначение~--- $H\leqslant G$.
+\end{definition}
+
+\begin{definition}
+    Группа $G$ называется \emph{абелевой}, если её операция коммутативна,
+    то есть $ab=ba$ для любых $a,b\in G$.
+\end{definition}
+
+\begin{example}[Группы]\leavevmode
+    \begin{enumerate}
+        \item $(\ZZ,+)$ и $(\ZZ_n,+)$, где $\ZZ_n$~--- целые числа по модулю $n$.
+        \item $(R,+)$ для любого кольца $R$. Если $R$ имеет единицу,
+            то $(R^\times,\cdot)$~--- группа его обратимых элементов.
+        \item $(V,+)$ для любого линейного пространства $V$.
+        \item $(S_n,\circ)$~--- группа перестановок множества $\{1,\ldots,n\}$.
+    \end{enumerate}
+\end{example}
+
+Далее будем опускать групповую операцию в обозначении группы, если она
+ясна из контекста.
+
+\begin{remark}
+    Всякая перестановка $\sigma\in S_n$ раскладывается в произведение
+    попарно непересекающихся циклов.
+\end{remark}
+
+\begin{definition}
+    \emph{Беспорядком} (или \emph{инверсией}) перестановки $\sigma\in S_n$
+    называется пара $(i,j)$, для которой $1\leq i<j\leq n$ и
+    $\sigma(i)>\sigma(j)$. \emph{Знак перестановки} определяется формулой
+    $\operatorname{sgn}\sigma=(-1)^{N(\sigma)}$, где $N(\sigma)$~---
+    число инверсий в $\sigma$.
+\end{definition}
+
+\begin{remark}
+    Для любых $\sigma,\tau\in S_n$ выполнено
+    $\operatorname{sgn}(\sigma\tau)
+    =\operatorname{sgn}\sigma\cdot\operatorname{sgn}\tau$.
+\end{remark}
+
+\begin{definition}
+    \emph{Изоморфизмом групп} $G$ и $H$ называется биекция
+    $\varphi\colon G\to H$, для которой
+    $\varphi(ab)=\varphi(a)\varphi(b)$ при всех $a,b\in G$.
+    Группы называются \emph{изоморфными}, если между ними существует
+    изоморфизм. Обозначение~--- $G\cong H$.
+\end{definition}
+
+\begin{theorem}[Кэли]
+    Всякая группа порядка $n$ изоморфна некоторой подгруппе $S_n$.
+\end{theorem}
+\begin{proof}
+    Для каждого $g$ рассмотрим отображение 
+    \begin{center}
+        $L_g:G\rightarrow G, \quad x\rightarrow gx$.
+    \end{center}
+    Заметим, что $L_g \in S(G)$, действительно, оно переставляет
+    элементы $G$ и не склеивает никакие 2 (т.к. $L_g\circ L_{g^{-1}}=L_{g^{-1}}\circ L_g=\operatorname{id}_G.$).
+    Тогда рассмотрим отображение $\varphi: G \rightarrow S(G), \quad \varphi(g) = L_g$.
+    Оно очевидно является гомоморфизмом и более того этот гомоморфизм инъективен, т.к. если $g \in \operatorname{ker}\varphi$,
+    то $g=ge=e$, а значит $\operatorname{ker}\varphi = \{e\}$ и тогда по теореме~\ref{thm:gomomorf}:
+    \begin{center}
+    $\boxed{G\simeq\operatorname{Im}\varphi \leqslant\operatorname{Sym}(G).}$
+    \end{center}
+\end{proof}
+\begin{deferreddetail}[Теорема Кэли как вложение Йонеды]{category:Kely}
+    Теорему Кэли можно также рассматривать как вложение Йонеды для $\mathbf BG$:\\
+    По лемме Йонеды функтор
+    \begin{center}
+        $Y:\mathbf BG\hookrightarrow [\mathbf BG^{op},\mathbf{Set}]$
+    \end{center}
+    является полным и строгим, он переводит наш единственный объект
+    в функтор $h_*=\operatorname{Hom}_{\mathbf BG} (-,*)$. В частности
+    сам объект он переводит во всю группу, а каждому морфизму $g$ 
+    сопоставляет естественное преобразование.\\
+    Из полоноты и строгости получаем $G\cong\operatorname{Aut}(h_*)$, но 
+    с другой стороны  автоморфизм функтора задается однозначно своей естественной 
+    компонентой, которая является перестановкой $G$. Получаем вложение
+    \begin{center}
+    $\boxed{G\xrightarrow{\sim}\operatorname{Aut}(h_*)\hookrightarrow\operatorname{Sym}(G)}$
+    \end{center}
+\end{deferreddetail}
+
+\begin{example}[Группы и подгруппы]\leavevmode
+    \begin{enumerate}
+        \item $\mathrm{GL}_n(\FF)=M_n(\FF)^\times
+            =\{A\in M_n(\FF):\det A\ne 0\}$~--- общая линейная группа
+            над полем $\FF$. Здесь $M_n(\FF)$~--- кольцо квадратных матриц
+            размера $n$ над $\FF$.
+        \item $\mathrm{SL}_n(\FF)=\{A\in M_n(\FF):\det A=1\}
+            \leqslant\mathrm{GL}_n(\FF)$~--- специальная линейная группа.
+        \item $\mathcal{O}_n=\{A\in M_n(\RR):A^{\mathsf T}A=I_n\}
+            \leqslant\mathrm{GL}_n(\RR)$~--- группа ортогональных матриц.
+        \item $\mathcal{U}_n=\{A\in M_n(\CC):A^*A=I_n\}
+            \leqslant\mathrm{GL}_n(\CC)$~--- группа унитарных матриц,
+            где $A^*=\overline{A}^{\mathsf T}$.
+        \item $\mathbb{T}=\{z\in\CC:\abs{z}=1\}\leqslant\CC^\times$~---
+            группа комплексных чисел единичного модуля.
+        \item $C_n=\{z\in\CC:z^n=1\}\leqslant\mathbb{T}
+            \leqslant\CC^\times$~--- группа комплексных корней $n$-й степени
+            из единицы.
+        \item $A_n=\{\sigma\in S_n:\operatorname{sgn}\sigma=1\}
+            \leqslant S_n$~--- подгруппа чётных перестановок.
+        \item $\mathcal{O}_2$~--- группа ортогональных преобразований
+            плоскости. Если $P_n$~--- правильный $n$-угольник ($n\geq 3$)
+            с центром в начале координат, то группа диэдра
+            \[
+                D_n=\{\varphi\in\mathcal{O}_2:\varphi(P_n)=P_n\}
+            \]
+            состоит из симметрий $P_n$ и является подгруппой $\mathcal{O}_2$.
+    \end{enumerate}
+\end{example}
+
+\begin{definition}
+    Пусть $M\subseteq G$. \emph{Подгруппой, порождённой $M$}, называется
+    наименьшая по включению подгруппа группы $G$, содержащая $M$.
+    Обозначение~--- $\langle M\rangle$.
+\end{definition}
+
+\begin{remark}
+    Подгруппа $\langle M\rangle$ состоит из всех конечных произведений
+    элементов $M$ и обратных к ним:
+    \[
+        \langle M\rangle
+        =\{m_1^{\varepsilon_1}\cdots m_k^{\varepsilon_k}:
+            k\geq 0,\ m_i\in M,\ \varepsilon_i\in\{1,-1\}\}.
+    \]
+    При $k=0$ произведение равно $e$. В частности, $\langle\varnothing\rangle=\{e\}$.
+\end{remark}
+
+\begin{definition}
+    Группа $G$ называется \emph{циклической}, если она порождается одним
+    элементом $a$, то есть $G=\langle a\rangle=\{a^m:m\in\ZZ\}$.
+\end{definition}
+
+\begin{remark}
+    Бесконечная циклическая группа изоморфна $\ZZ$, а конечная циклическая
+    группа порядка $n$ изоморфна $\ZZ_n$. Всякая подгруппа циклической
+    группы циклическая. Подгруппы $\ZZ$ имеют вид $d\ZZ$ при $d\geq 0$,
+    а подгруппы $\ZZ_n$ имеют вид $d\ZZ_n$ при $d\geq 1$ и $d\mid n$.
+\end{remark}
+
+\begin{definition}
+    Для подмножеств $A,B\subseteq G$ и элемента $a\in G$ положим
+    \begin{gather*}
+        AB=\{ab:a\in A,\ b\in B\},\qquad A^{-1}=\{a^{-1}:a\in A\},\\
+        aB=\{a\}B,\qquad Ba=B\{a\}.
+    \end{gather*}
+\end{definition}
+
+\begin{remark}
+    Умножение подмножеств ассоциативно:
+    \[
+        (AB)C=A(BC)=\{abc:a\in A,\ b\in B,\ c\in C\}.
+    \]
+    При этом множество всех подмножеств с этой операцией не образует
+    группу: например, пустое множество не имеет обратного.
+\end{remark}
+
+\begin{remark}
+    Если $H\leqslant G$, то $HH=H^{-1}=H$.
+\end{remark}
+
+\begin{definition}
+    Пусть $H\leqslant G$ и $a\in G$. Множества
+    $aH=\{ah:h\in H\}$ и $Ha=\{ha:h\in H\}$ называются соответственно
+    \emph{левым} и \emph{правым смежным классом} элемента $a$ по $H$.
+    Множество всех левых смежных классов обозначается $G/H$,
+    а множество всех правых~--- $H\setminus G$.
+\end{definition}
+
+\begin{proposition}[Равенство смежных классов]\label{prop:equal-cosets}
+    Пусть $H\leqslant G$ и $a,b\in G$. Следующие условия эквивалентны.
+    \begin{enumerate}
+        \item $aH\cap bH\ne\varnothing$.
+        \item $b^{-1}a\in H$.
+        \item $aH=bH$.
+        \item $a\in bH$.
+    \end{enumerate}
+\end{proposition}
+\begin{proof}
+    Если $ah_1=bh_2$ для некоторых $h_1,h_2\in H$, то
+    $b^{-1}a=h_2h_1^{-1}\in H$. Если $b^{-1}a\in H$, то
+    $(b^{-1}a)H=H$ и потому $aH=bH$.
+    Из равенства классов следует $a=ae\in aH=bH$.
+    Наконец, если $a\in bH$, то $a\in aH\cap bH$.
+\end{proof}
+
+\begin{remark}
+    Для правых классов аналогичный критерий имеет вид
+    \[
+        Ha\cap Hb\ne\varnothing
+        \quad\Longleftrightarrow\quad ab^{-1}\in H
+        \quad\Longleftrightarrow\quad Ha=Hb
+        \quad\Longleftrightarrow\quad a\in Hb.
+    \]
+\end{remark}
+
+\begin{theorem}[Лагранжа]\label{thm:lagrange}
+    Пусть $G$~--- конечная группа и $H\leqslant G$. Тогда
+    \[
+        \abs{G}=\abs{H}\cdot\abs{G/H}
+               =\abs{H}\cdot\abs{H\setminus G}.
+    \]
+\end{theorem}
+\begin{proof}
+    Если два смежных класса одного типа пересекаются, то они совпадают
+    по предложению~\ref{prop:equal-cosets} и его аналогу для правых классов.
+    Поскольку $a\in aH$ и $a\in Ha$ при любом $a\in G$, и левые классы,
+    и правые классы разбивают $G$. Каждый из классов имеет мощность
+    $\abs{H}$: для левого класса биекцию задаёт $h\mapsto ah$, а для
+    правого~--- $h\mapsto ha$.
+\end{proof}
+
+\begin{corollary}
+    В конечной группе $G$ порядок каждой подгруппы делит $\abs{G}$.
+    Для каждого $a\in G$ число $\operatorname{ord} a$ делит $\abs{G}$
+    и $a^{\abs{G}}=e$.
+\end{corollary}
+\begin{proof}
+    Первое утверждение следует из теоремы~\ref{thm:lagrange}.
+    Применяя его к $\langle a\rangle$, получаем
+    $\operatorname{ord} a=\abs{\langle a\rangle}\mid\abs{G}$.
+    Значит, $a^{\abs{G}}$ является степенью элемента
+    $a^{\operatorname{ord} a}=e$.
+\end{proof}
+
+\begin{proposition}
+    Для любой группы $G$ и любой подгруппы $H\leqslant G$ верно
+    $\abs{G/H}=\abs{H\setminus G}$.
+\end{proposition}
+\begin{proof}
+    Взятие обратных элементов переводит левый класс $aH$ в правый
+    класс $Ha^{-1}$. Та же операция переводит $Ha^{-1}$ обратно
+    в $aH$, поэтому соответствие биективно.
+\end{proof}
+
+\begin{definition}
+    \emph{Индексом} подгруппы $H$ в группе $G$ называется число смежных
+    классов по $H$: $\abs{G:H}=\abs{G/H}=\abs{H\setminus G}$.
+\end{definition}
+
+\begin{exercise}
+    Пусть $K\leqslant H\leqslant G$. Докажите, что
+    \[
+        \abs{G:K}=\abs{G:H}\cdot\abs{H:K}.
+    \]
+    Если индексы бесконечны, равенство понимается как равенство
+    мощностей.
+\end{exercise}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Нормальные подгруппы}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{definition}
+    Пусть $g,x\in G$. \emph{Сопряжённым} к $g$ при помощи $x$
+    называется элемент $g^x=x^{-1}gx$. Элементы $g_1,g_2\in G$
+    называются \emph{сопряжёнными}, если для некоторого $x\in G$
+    выполнено $g_1=g_2^x$.
+\end{definition}
+
+\begin{notation}
+    Для $H\leqslant G$ и $g\in G$ положим
+    $H^g=g^{-1}Hg=\{h^g:h\in H\}$.
+\end{notation}
+
+\begin{proposition}
+    Для любых $g,x,y,g_1,g_2\in G$ выполнены равенства
+    \[
+        (g^x)^y=g^{xy},\qquad (g_1g_2)^x=g_1^xg_2^x.
+    \]
+\end{proposition}
+\begin{proof}
+    По определению,
+    \begin{align*}
+        (g^x)^y &= y^{-1}(x^{-1}gx)y=(xy)^{-1}g(xy)=g^{xy},\\
+        g_1^xg_2^x &= (x^{-1}g_1x)(x^{-1}g_2x)
+                  =x^{-1}(g_1g_2)x=(g_1g_2)^x.\qedhere
+    \end{align*}
+\end{proof}
+
+\begin{proposition}
+    Сопряжённость является отношением эквивалентности на $G$.
+\end{proposition}
+\begin{proof}
+    Рефлексивность следует из $g^e=g$.
+    Если $g_2=g_1^x$, то $g_2^{x^{-1}}=g_1$, поэтому отношение симметрично.
+    Наконец, если $g_2=g_1^x$ и $g_3=g_2^y$, то $g_3=g_1^{xy}$,
+    что даёт транзитивность.
+\end{proof}
+
+\begin{definition}
+    \emph{Класс сопряжённости} элемента $g\in G$~--- это класс
+    эквивалентности по отношению сопряжённости, содержащий $g$:
+    $g^G=\{g^x:x\in G\}$.
+\end{definition}
+
+\begin{definition}
+    Подгруппа $H\leqslant G$ называется \emph{нормальной} в $G$,
+    если $gH=Hg$ для любого $g\in G$. Обозначение~--- $H\trianglelefteq G$.
+\end{definition}
+
+\begin{proposition}[Критерии нормальности]\label{prop:normality-criteria}
+    Для подгруппы $H\leqslant G$ следующие условия эквивалентны её
+    нормальности в $G$.
+    \begin{enumerate}
+        \item $G/H=H\setminus G$ как множества подмножеств $G$.
+        \item $H^g=H$ для всякого $g\in G$.
+        \item $gH\subseteq Hg$ для всякого $g\in G$.
+        \item $H^g\subseteq H$ для всякого $g\in G$.
+    \end{enumerate}
+\end{proposition}
+\begin{proof}
+    Если $H$ нормальна, каждый левый класс $gH$ совпадает с правым
+    классом $Hg$, откуда следует условие 1. Обратно, по условию 1
+    множество $gH$ является правым классом, содержащим $g$.
+    Единственный такой класс~--- $Hg$, поэтому $gH=Hg$.
+
+    Умножение равенства $gH=Hg$ слева на $g^{-1}$ даёт $H=H^g$,
+    а обратное преобразование возвращает исходное равенство. Так
+    получаем эквивалентность нормальности и условия 2.
+
+    Умножение включения $gH\subseteq Hg$ справа на $g^{-1}$ даёт
+    $H^{g^{-1}}\subseteq H$. Поскольку $g^{-1}$ пробегает всю группу,
+    условия 3 и 4 эквивалентны. Из условия 4 также следует
+    $H=(H^{g^{-1}})^g\subseteq H^g$, откуда $H^g=H$. Обратно,
+    из условия 2 сразу следует условие 4.
+\end{proof}
+
+\begin{example}[Нормальные подгруппы]\leavevmode
+    \begin{enumerate}
+        \item Всякая подгруппа абелевой группы нормальна.
+        \item В любой группе $G$ подгруппы $\{e\}$ и $G$ нормальны.
+        \item $A_n\trianglelefteq S_n$. Действительно, при $\sigma\in S_n$
+            и $\tau\in A_n$ мультипликативность знака даёт
+            $\operatorname{sgn}(\sigma^{-1}\tau\sigma)
+            =\operatorname{sgn}\tau=1$.
+            Следовательно, $A_n^\sigma\subseteq A_n$.
+    \end{enumerate}
+\end{example}
+
+\begin{example}
+    В $S_3$ подгруппа $H=\langle(1\,2)\rangle=\{e,(1\,2)\}$
+    не нормальна, поскольку
+    \[
+        (1\,2)^{(1\,3)}=(1\,3)(1\,2)(1\,3)=(2\,3)\notin H.
+    \]
+\end{example}
+
+\begin{exercise}
+    Докажите, что подгруппа $H\leqslant G$ нормальна тогда и только
+    тогда, когда она является объединением классов сопряжённости в $G$.
+\end{exercise}
+
+\begin{proposition}
+    Если $H_1\trianglelefteq G$ и $H_2\trianglelefteq G$, то
+    $H_1\cap H_2\trianglelefteq G$.
+\end{proposition}
+\begin{proof}
+    Пересечение $H_1\cap H_2$ является подгруппой: оно содержит $e$
+    и замкнуто относительно умножения и взятия обратного.
+    Для любого $g\in G$ выполнено
+    $(H_1\cap H_2)^g\subseteq H_1^g\cap H_2^g=H_1\cap H_2$.
+\end{proof}
+
+\begin{proposition}
+    Пусть $H\trianglelefteq G$ и $K\leqslant G$. Тогда $HK\leqslant G$.
+    Если $K$ тоже нормальна в $G$, то $HK\trianglelefteq G$.
+\end{proposition}
+\begin{proof}
+    Из равенства $Hk=kH$ для всех $k\in K$ следует
+    \[
+        HK=\bigcup_{k\in K}Hk=\bigcup_{k\in K}kH=KH.
+    \]
+    Множество $HK$ содержит $e$ и замкнуто относительно умножения
+    и взятия обратного, поскольку
+    \[
+        (HK)(HK)=H(KH)K=(HH)(KK)=HK,\qquad
+        (HK)^{-1}=K^{-1}H^{-1}=KH=HK.
+    \]
+    Если $K$ нормальна, то при любом $g\in G$ выполнено
+    $(HK)^g=H^gK^g=HK$.
+\end{proof}
+
+\begin{example}
+    Произведение $\langle(1\,2)\rangle\langle(1\,3)\rangle$ в $S_3$
+    содержит четыре элемента: $e$, $(1\,2)$, $(1\,3)$ и $(1\,2)(1\,3)$.
+    По теореме Лагранжа это не подгруппа, поскольку $4\nmid 6=\abs{S_3}$.
+\end{example}
+
+\begin{proposition}
+    Если $H,K\leqslant G$ и $H\cap K=\{e\}$, то
+    $\abs{HK}=\abs{H}\cdot\abs{K}$.
+\end{proposition}
+\begin{proof}
+    Отображение $H\times K\to HK$, заданное формулой $(h,k)\mapsto hk$,
+    сюръективно по определению $HK$. Если $h_1k_1=h_2k_2$, то
+    $h_2^{-1}h_1=k_2k_1^{-1}\in H\cap K=\{e\}$.
+    Значит, $h_1=h_2$ и $k_1=k_2$, поэтому отображение биективно.
+\end{proof}
+
+\begin{exercise}
+    Пусть $G$ конечна, а $H,K\leqslant G$. Докажите, что
+    \[
+        \abs{HK}=\frac{\abs{H}\cdot\abs{K}}{\abs{H\cap K}}.
+    \]
+\end{exercise}
+
+\begin{proposition}
+    Всякая подгруппа индекса $2$ нормальна.
+\end{proposition}
+\begin{proof}
+    Если $\abs{G:H}=2$, то $H$~--- один из двух левых классов и один
+    из двух правых, а второй класс в обоих случаях равен $G\setminus H$.
+    Значит, $G/H=H\setminus G$, и нормальность следует по
+    предложению~\ref{prop:normality-criteria}.
+\end{proof}
+
+\begin{remark}
+    При $n\geq 2$ выполнено $\abs{S_n:A_n}=2$. Умножение слева
+    на транспозицию $(1\,2)$ задаёт биекцию между $A_n$ и
+    $S_n\setminus A_n$: оно меняет знак перестановки и является
+    обратным самому себе. Поэтому $S_n/A_n=\{A_n,(1\,2)A_n\}$.
+\end{remark}
+
+\begin{exercise}
+    Пусть $g_1,g_2\in G$. Докажите, что произведение $g_1^Gg_2^G$
+    является объединением классов сопряжённости. Приведите пример,
+    когда это объединение содержит больше одного класса.
+\end{exercise}
+
+\begin{example}[Сопряжённость в $S_n$]
+    Пусть $\sigma,\tau\in S_n$. При сопряжении
+    $\sigma^\tau=\tau^{-1}\sigma\tau$ цикл $(a_1\,\ldots\,a_k)$
+    из разложения $\sigma$ переходит в цикл $(a'_1\,\ldots\,a'_k)$,
+    где $a'_i=\tau^{-1}(a_i)$. Действительно,
+    $\sigma^\tau(a'_i)=\tau^{-1}(\sigma(a_i))=a'_{i+1}$,
+    где индексы берутся по модулю $k$.
+
+    Следовательно, сопряжённые перестановки имеют одинаковый циклический
+    тип. Обратно, если две перестановки имеют одинаковый циклический
+    тип, сопоставим их циклы одинаковой длины, включая неподвижные
+    точки как циклы длины $1$. Если $\tau$ переводит элементы каждого
+    цикла второй перестановки в элементы соответствующего цикла
+    первой в том же порядке, то сопряжение первой перестановки
+    при помощи $\tau$ даёт вторую. Таким образом, классы сопряжённости
+    в $S_n$ определяются циклическим типом.
+\end{example}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Гоморфизмы групп и факторгруппа}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{definition}
+    Пусть $G$, $H$ - группы. Гомоморфизмом $G$, $H$ называется отображение 
+    $\varphi : G \rightarrow H$ такое, что 
+    \begin{center}
+        $\forall g_1, g_2 \in G \quad \varphi(g_1g_2)=\varphi(g_1)\varphi(g_2)$
+    \end{center}
+\end{definition}
+\begin{remark}
+    Также в дальнейшем будем использовать такую терминалогию:
+    \begin{enumerate}
+        \item Эпиморфизм - это сюрьективный гомоморфизм
+        \item Мономорфизм - это инъективный гомоморфизм
+        \item Изоморфизм - это биективный гомоморфизм
+        \item Эндоморфизм - это гомоморфизм группы в себя
+        \item Автоморфизм - это изоморфизм группы в себя
+    \end{enumerate}
+\end{remark}
+\begin{proposition}
+    Пусть $\varphi : G_1 \rightarrow G_2$ - гомоморфизм. Тогда верны 2 утверждения:
+    \begin{enumerate}
+        \item $\varphi(e_1)= \varphi(e_2)$ - нейтральный элемент переходит в нейтральный
+        \item $\forall a \in G_1 \quad \varphi(a^{-1})=\varphi(a)^{-1}$.
+    \end{enumerate}
+\end{proposition}
+\begin{definition}
+    Пусть $G$, $H$ - группы, $\varphi : G_1 \rightarrow G_2$ - гомоморфизм. Тогда:
+    \begin{enumerate}
+        \item Образом $\varphi$ называется $\operatorname{Im}\varphi :=\{\varphi(g): g\in G\} = \varphi(G)$
+        \item Ядром $\varphi$ называется $\operatorname{Ker}\varphi :=\{g\in G : \varphi(g)= e\} = \varphi^{-1}(e)$
+    \end{enumerate}
+\end{definition}
+\begin{proposition}\label{prop_about_ker}
+    Если $\varphi(g) = h$, то $\varphi^{-1}(h) = g\operatorname{ker}\varphi= \operatorname{ker}\varphi \cdot g$
+\end{proposition}
+\begin{proof}
+    TODO
+\end{proof}
+\begin{corollary}
+    Пусть $G$, $H$ - группы, $\varphi : G_1 \rightarrow G_2$ - гомоморфизм. Тогда:
+    \begin{center}
+        $\varphi$ - Мономорфизм $\Leftrightarrow$ $\operatorname{ker}\varphi=\{e\}$
+    \end{center}
+\end{corollary}
+\begin{proof}
+    Если ядро более чем из одного элемента, то всё ядро переходит в $e$ и инъективности нет. 
+    Если же ядро состоит из одного элемента, то $\forall g \in G, \varphi(g) = h \quad \varphi^{-1}(h) = g$ via~\ref{prop_about_ker}
+\end{proof}
+\begin{definition}
+    Через $\operatorname{Hom}(G,H)$ в дальнейшем будем обозночать множество всех гомоморфизмов.
+\end{definition}
+\begin{proposition}
+    Пусть $\varphi\in\operatorname{Hom}(G,H)$ тогда
+    \begin{enumerate}
+        \item $\operatorname{Im}\varphi \le H$
+        \item $\forall H_1 \le H \quad \varphi^{-1}(H_1) \le G$
+        \item $\operatorname{ker}\varphi \trianglelefteq H$
+    \end{enumerate}
+\end{proposition}
+\begin{proof}\leavevmode
+    \begin{enumerate}
+        \item Ну просто $\varphi(g)\cdot\varphi(h)=\varphi(gh)\quad \varphi(g^{-1})=\varphi(g)^{-1}$, значит есть замкнутость.
+        \item Абсолютно аналогично $\varphi^{-1}(g)\cdot\varphi^{-1}(h)=\varphi^{-1}(gh)\quad \varphi^{-1}(g^{-1})=\varphi^{-1}(g)^{-1}$.
+        \item Мы уже знаем что ядро это подгруппа, а из предыдущего утверждения, но его левые смежные классы совпадают из теоремы~\ref{prop_about_ker}
+    \end{enumerate}
+\end{proof}
+\begin{remark}
+    Пусть $G_1\le G$, тогда $\varphi(G_1) \le H$
+\end{remark}
+\begin{remark}
+    Если $H_1\le H$, то $H_1$ образ какого то гомоморфизма.
+\end{remark}
+Ближайшая наша цель: доказать, что любая нормальная подгруппа - ядро какого то гомоморфизма.
+\begin{theorem}
+    Пусть $G$ - группа, $K\trianglelefteq G$. Тогда $(G/k,\cdot)$ - тоже группа, где
+    \begin{center}
+        $aK\cdot bK = abKK=abK$
+    \end{center}
+\end{theorem}
+\begin{proof}
+    Все аксиомы тривиальны $(aK\cdot bK)\cdot cK = abcK = aK\cdot (bK\cdot cK)$, $a^{-1}K\cdot aK = k = aK\cdot a^{-1}K$
+\end{proof}
+\begin{definition}
+    Полученная группа называется фактором $G$ по $K$.
+\end{definition}
+\begin{deferreddetail}[Универсальное свойство факторгруппы]{detail:quotient-universal}
+    Пусть $G$ — группа, $N\trianglelefteq G$ и $\pi\colon G\to G/N$ —
+    каноническая проекция. Для любой группы $H$ и любого гомоморфизма
+    $f\colon G\to H$ такого, что $N\subseteq\ker f$, существует
+    единственный гомоморфизм $\overline{f}\colon G/N\to H$,
+    для которого $f=\overline{f}\circ\pi$.
+    \[
+    \begin{tikzcd}[column sep=large, row sep=large, ampersand replacement=\&]
+        G \arrow[r, "\pi"] \arrow[dr, "f"']
+        \& G/N \arrow[d, dashed, "\exists!\,\overline{f}"] \\
+        \& H
+    \end{tikzcd}
+    \]
+\end{deferreddetail}
+\begin{example}\leavevmode
+    \begin{enumerate}
+        \item $G/\{e\}\cong G$
+        \item $\mathbb Z_n \cong \mathbb Z/n\mathbb Z$
+    \end{enumerate}
+\end{example}
+\begin{proposition}
+    Если $K\trianglelefteq G$, то $\pi : G \rightarrow G/K$, $\pi(g) = gK$ - эпиморфизм.
+\end{proposition}
+\begin{proof}
+    Тривиально из определения операций.
+\end{proof}
+\begin{remark}
+    Этот эпиморфизм называется каноническим.
+\end{remark}
+\begin{theorem}[Основная теорема о гомоморфизме]\label{thm:gomomorf}\leavevmode
+    \begin{enumerate}
+        \item Если $G$ - группа, $K$ - нормальная подгруппа, то существует канонический эпиморфизм $\pi : G \rightarrow G/k$, $\operatorname{ker}\pi = K$.
+        \item Пусть есть произвольный гомоморфизм $\varphi : G \rightarrow H$ тогда $\operatorname{Im}\varphi \simeq G/\operatorname{ker}\varphi$.
+    \end{enumerate}
+    Более того существует гомоморфизм $\theta : G/\ker \varphi \rightarrow \Im \varphi$ такой, что следующая диаграмма коммутативна:\\
+    \begin{tikzcd}[column sep=large, row sep=large, ampersand replacement=\&]
+        G \arrow[r, "\pi"] \arrow[dr, "\varphi"']
+        \& G/\ker\varphi \arrow[d, dashed, "\theta"] \\
+        \& H
+    \end{tikzcd}
+\end{theorem}
+\begin{proof}\leavevmode
+    \begin{enumerate}
+        \item $\ker\pi = \{g:gK=K\} = K$
+        \item Предъявим этот изоморфизм явно $\theta(g\ker\varphi):=\varphi(g\ker\varphi)=\varphi(g)$ по теореме~\ref{prop_about_ker}. Но это биекция, которая тривиально сохраняет операции.
+    \end{enumerate}
+\end{proof}
+\begin{deferreddetail}[Основная теорема о гомоморфизме как следствие Леммы Йонеды]{detail:gomomorf_yoneda}
+    Группы $G/\ker\varphi$ и $\Im \varphi$ представляют один и тот же функтор:
+    \begin{center}
+        $F(K) = \{u:G\rightarrow K|\ker f \subseteq ker u\}$
+    \end{center}
+    А значит по лемме Йонеды
+    $\boxed{G/\ker f\cong\operatorname{Im}f.}$
+\end{deferreddetail}
+\begin{remark}[Комментарий от лектора]
+    В советское время про эту теорему даже сочинили стишок:
+    \begin{quote}
+        Гомоморфный образ группы будь, во имя коммунизма, изоморфен факторгруппе по ядру гомомморфизма.
+    \end{quote}
+\end{remark}
+\begin{example}\leavevmode
+    \begin{center}
+        $sgn : S_n \rightarrow \{\pm 1\} \simeq \mathbb Z_2$\\
+        $\Im sgn = \{\pm 1\}$\\
+        $\ker sgn = A_n$
+        $S_n/A_n \simeq \{\pm 1\} \simeq \mathbb Z_2$
+    \end{center}
+\end{example}
+\begin{theorem}[Первая теорема об изоморфизме]\label{thm:first_izomorf}
+    Пусть $K \trianglelefteq G$, $H \le G$. Тогда
+    \begin{enumerate}
+        \item $HK=KH\le G$
+        \item $K\cap H \trianglelefteq H$
+        \item $HK / H \simeq H /(H\cap K)$
+    \end{enumerate} 
+\end{theorem}

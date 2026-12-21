@@ -23,7 +23,7 @@
     Группу можно также рассматривать как категорию из одного объекта, 
     в которой элементы группы - морфизмы этой категории. Такую категорию обозначают $\mathbf BG$\\
     Также можно рассматривать категорию где класс объектов - класс групп, а
-    морфизмы - гомоморфизмы групп. Такую Категорию обозначают $\mathbf{GRP}$.
+    морфизмы - гомоморфизмы групп. Такую категорию обозначают $\mathbf{GRP}$.
 \end{deferreddetail}
 \begin{proposition}
     Нейтральный элемент в группе единственен. У каждого элемента группы
@@ -104,13 +104,13 @@
 \begin{proof}
     Для каждого $g$ рассмотрим отображение 
     \begin{center}
-        $L_g:G\rightarrow G, \quad x\rightarrow gx$.
+        $L_g:G\rightarrow G, \quad x\mapsto gx$.
     \end{center}
-    Заметим, что $L_g \in S(G)$, действительно, оно переставляет
-    элементы $G$ и не склеивает никакие 2 (т.к. $L_g\circ L_{g^{-1}}=L_{g^{-1}}\circ L_g=\operatorname{id}_G.$).
-    Тогда рассмотрим отображение $\varphi: G \rightarrow S(G), \quad \varphi(g) = L_g$.
+    Заметим, что $L_g \in \operatorname{Sym}(G)$, действительно, оно переставляет
+    элементы $G$ и не склеивает никакие 2 (т.к. $L_g\circ L_{g^{-1}}=L_{g^{-1}}\circ L_g=\operatorname{id}_G$).
+    Тогда рассмотрим отображение $\varphi: G \rightarrow \operatorname{Sym}(G), \quad \varphi(g) = L_g$.
     Оно очевидно является гомоморфизмом и более того этот гомоморфизм инъективен, т.к. если $g \in \operatorname{ker}\varphi$,
-    то $g=ge=e$, а значит $\operatorname{ker}\varphi = \{e\}$ и тогда по теореме~\ref{thm:gomomorf}:
+    то $g=ge=L_g(e)=e$, а значит $\operatorname{ker}\varphi = \{e\}$ и тогда по теореме~\ref{thm:gomomorf}:
     \begin{center}
     $\boxed{G\simeq\operatorname{Im}\varphi \leqslant\operatorname{Sym}(G).}$
     \end{center}
@@ -125,8 +125,8 @@
     в функтор $h_*=\operatorname{Hom}_{\mathbf BG} (-,*)$. В частности
     сам объект он переводит во всю группу, а каждому морфизму $g$ 
     сопоставляет естественное преобразование.\\
-    Из полоноты и строгости получаем $G\cong\operatorname{Aut}(h_*)$, но 
-    с другой стороны  автоморфизм функтора задается однозначно своей естественной 
+    Из полноты и строгости получаем $G\cong\operatorname{Aut}(h_*)$, но 
+    с другой стороны, автоморфизм функтора задается однозначно своей естественной 
     компонентой, которая является перестановкой $G$. Получаем вложение
     \begin{center}
     $\boxed{G\xrightarrow{\sim}\operatorname{Aut}(h_*)\hookrightarrow\operatorname{Sym}(G)}$
@@ -509,16 +509,16 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{definition}
-    Пусть $G$, $H$ - группы. Гомоморфизмом $G$, $H$ называется отображение 
+    Пусть $G$, $H$ - группы. Гомоморфизмом $G$ в $H$ называется отображение 
     $\varphi : G \rightarrow H$ такое, что 
     \begin{center}
         $\forall g_1, g_2 \in G \quad \varphi(g_1g_2)=\varphi(g_1)\varphi(g_2)$
     \end{center}
 \end{definition}
 \begin{remark}
-    Также в дальнейшем будем использовать такую терминалогию:
+    Также в дальнейшем будем использовать такую терминологию:
     \begin{enumerate}
-        \item Эпиморфизм - это сюрьективный гомоморфизм
+        \item Эпиморфизм - это сюръективный гомоморфизм
         \item Мономорфизм - это инъективный гомоморфизм
         \item Изоморфизм - это биективный гомоморфизм
         \item Эндоморфизм - это гомоморфизм группы в себя
@@ -528,66 +528,66 @@
 \begin{proposition}
     Пусть $\varphi : G_1 \rightarrow G_2$ - гомоморфизм. Тогда верны 2 утверждения:
     \begin{enumerate}
-        \item $\varphi(e_1)= \varphi(e_2)$ - нейтральный элемент переходит в нейтральный
+        \item $\varphi(e_1)=e_2$ - нейтральный элемент переходит в нейтральный
         \item $\forall a \in G_1 \quad \varphi(a^{-1})=\varphi(a)^{-1}$.
     \end{enumerate}
 \end{proposition}
 \begin{definition}
-    Пусть $G$, $H$ - группы, $\varphi : G_1 \rightarrow G_2$ - гомоморфизм. Тогда:
+    Пусть $G$, $H$ - группы, $\varphi : G \rightarrow H$ - гомоморфизм. Тогда:
     \begin{enumerate}
         \item Образом $\varphi$ называется $\operatorname{Im}\varphi :=\{\varphi(g): g\in G\} = \varphi(G)$
-        \item Ядром $\varphi$ называется $\operatorname{Ker}\varphi :=\{g\in G : \varphi(g)= e\} = \varphi^{-1}(e)$
+        \item Ядром $\varphi$ называется $\ker\varphi :=\{g\in G : \varphi(g)= e\} = \varphi^{-1}(\{e\})$
     \end{enumerate}
 \end{definition}
 \begin{proposition}\label{prop_about_ker}
-    Если $\varphi(g) = h$, то $\varphi^{-1}(h) = g\operatorname{ker}\varphi= \operatorname{ker}\varphi \cdot g$
+    Если $\varphi(g) = h$, то $\varphi^{-1}(\{h\}) = g\operatorname{ker}\varphi= \operatorname{ker}\varphi \cdot g$
 \end{proposition}
 \begin{proof}
     TODO
 \end{proof}
 \begin{corollary}
-    Пусть $G$, $H$ - группы, $\varphi : G_1 \rightarrow G_2$ - гомоморфизм. Тогда:
+    Пусть $G$, $H$ - группы, $\varphi : G \rightarrow H$ - гомоморфизм. Тогда:
     \begin{center}
-        $\varphi$ - Мономорфизм $\Leftrightarrow$ $\operatorname{ker}\varphi=\{e\}$
+        $\varphi$ - мономорфизм $\Leftrightarrow$ $\operatorname{ker}\varphi=\{e\}$
     \end{center}
 \end{corollary}
 \begin{proof}
     Если ядро более чем из одного элемента, то всё ядро переходит в $e$ и инъективности нет. 
-    Если же ядро состоит из одного элемента, то $\forall g \in G, \varphi(g) = h \quad \varphi^{-1}(h) = g$ via~\ref{prop_about_ker}
+    Если же ядро состоит из одного элемента, то для любого $g\in G$ при $h=\varphi(g)$ имеем $\varphi^{-1}(\{h\}) = \{g\}$ по предложению~\ref{prop_about_ker}.
 \end{proof}
 \begin{definition}
-    Через $\operatorname{Hom}(G,H)$ в дальнейшем будем обозночать множество всех гомоморфизмов.
+    Через $\operatorname{Hom}(G,H)$ в дальнейшем будем обозначать множество всех гомоморфизмов.
 \end{definition}
 \begin{proposition}
-    Пусть $\varphi\in\operatorname{Hom}(G,H)$ тогда
+    Пусть $\varphi\in\operatorname{Hom}(G,H)$. Тогда
     \begin{enumerate}
         \item $\operatorname{Im}\varphi \le H$
         \item $\forall H_1 \le H \quad \varphi^{-1}(H_1) \le G$
-        \item $\operatorname{ker}\varphi \trianglelefteq H$
+        \item $\operatorname{ker}\varphi \trianglelefteq G$
     \end{enumerate}
 \end{proposition}
 \begin{proof}\leavevmode
     \begin{enumerate}
         \item Ну просто $\varphi(g)\cdot\varphi(h)=\varphi(gh)\quad \varphi(g^{-1})=\varphi(g)^{-1}$, значит есть замкнутость.
-        \item Абсолютно аналогично $\varphi^{-1}(g)\cdot\varphi^{-1}(h)=\varphi^{-1}(gh)\quad \varphi^{-1}(g^{-1})=\varphi^{-1}(g)^{-1}$.
-        \item Мы уже знаем что ядро это подгруппа, а из предыдущего утверждения, но его левые смежные классы совпадают из теоремы~\ref{prop_about_ker}
+        \item Абсолютно аналогично: $\varphi^{-1}(\{g\})\cdot\varphi^{-1}(\{h\})\subseteq\varphi^{-1}(\{gh\})$ и $\varphi^{-1}(\{g^{-1}\})=(\varphi^{-1}(\{g\}))^{-1}$.
+        \item Мы уже знаем, что ядро — это подгруппа, а его левые смежные классы совпадают с правыми по предложению~\ref{prop_about_ker}
     \end{enumerate}
 \end{proof}
 \begin{remark}
     Пусть $G_1\le G$, тогда $\varphi(G_1) \le H$
 \end{remark}
 \begin{remark}
-    Если $H_1\le H$, то $H_1$ образ какого то гомоморфизма.
+    Если $H_1\le H$, то $H_1$ образ какого-то гомоморфизма.
 \end{remark}
-Ближайшая наша цель: доказать, что любая нормальная подгруппа - ядро какого то гомоморфизма.
+Ближайшая наша цель: доказать, что любая нормальная подгруппа - ядро какого-то гомоморфизма.
 \begin{theorem}
-    Пусть $G$ - группа, $K\trianglelefteq G$. Тогда $(G/k,\cdot)$ - тоже группа, где
+    Пусть $G$ - группа, $K\trianglelefteq G$. Тогда $(G/K,\cdot)$ - тоже группа, где
     \begin{center}
         $aK\cdot bK = abKK=abK$
     \end{center}
 \end{theorem}
 \begin{proof}
-    Все аксиомы тривиальны $(aK\cdot bK)\cdot cK = abcK = aK\cdot (bK\cdot cK)$, $a^{-1}K\cdot aK = k = aK\cdot a^{-1}K$
+    Все аксиомы тривиальны $(aK\cdot bK)\cdot cK = abcK = aK\cdot (bK\cdot cK)$, $a^{-1}K\cdot aK = K = aK\cdot a^{-1}K$
 \end{proof}
 \begin{definition}
     Полученная группа называется фактором $G$ по $K$.
@@ -623,41 +623,41 @@
 \end{remark}
 \begin{theorem}[Основная теорема о гомоморфизме]\label{thm:gomomorf}\leavevmode
     \begin{enumerate}
-        \item Если $G$ - группа, $K$ - нормальная подгруппа, то существует канонический эпиморфизм $\pi : G \rightarrow G/k$, $\operatorname{ker}\pi = K$.
+        \item Если $G$ - группа, $K$ - нормальная подгруппа, то существует канонический эпиморфизм $\pi : G \rightarrow G/K$, $\operatorname{ker}\pi = K$.
         \item Пусть есть произвольный гомоморфизм $\varphi : G \rightarrow H$ тогда $\operatorname{Im}\varphi \simeq G/\operatorname{ker}\varphi$.
     \end{enumerate}
-    Более того существует гомоморфизм $\theta : G/\ker \varphi \rightarrow \Im \varphi$ такой, что следующая диаграмма коммутативна:\\
+    Более того, существует изоморфизм $\theta : G/\ker \varphi \rightarrow \operatorname{Im}\varphi$ такой, что следующая диаграмма коммутативна ($i$ — включение):\\
     \begin{tikzcd}[column sep=large, row sep=large, ampersand replacement=\&]
-        G \arrow[r, "\pi"] \arrow[dr, "\varphi"']
+        G \arrow[r, "\pi"] \arrow[d, "\varphi"']
         \& G/\ker\varphi \arrow[d, dashed, "\theta"] \\
-        \& H
+        H \& \operatorname{Im}\varphi \arrow[l, hook, "i"]
     \end{tikzcd}
 \end{theorem}
 \begin{proof}\leavevmode
     \begin{enumerate}
         \item $\ker\pi = \{g:gK=K\} = K$
-        \item Предъявим этот изоморфизм явно $\theta(g\ker\varphi):=\varphi(g\ker\varphi)=\varphi(g)$ по теореме~\ref{prop_about_ker}. Но это биекция, которая тривиально сохраняет операции.
+        \item Предъявим этот изоморфизм явно $\theta(g\ker\varphi):=\varphi(g)$ по предложению~\ref{prop_about_ker}. Но это биекция, которая тривиально сохраняет операции.
     \end{enumerate}
 \end{proof}
 \begin{deferreddetail}[Основная теорема о гомоморфизме как следствие Леммы Йонеды]{detail:gomomorf_yoneda}
-    Группы $G/\ker\varphi$ и $\Im \varphi$ представляют один и тот же функтор:
+    Группы $G/\ker\varphi$ и $\operatorname{Im}\varphi$ представляют один и тот же функтор:
     \begin{center}
-        $F(K) = \{u:G\rightarrow K|\ker f \subseteq ker u\}$
+        $F(K) = \{u\in\operatorname{Hom}(G,K)\mid\ker\varphi \subseteq \ker u\}$
     \end{center}
     А значит по лемме Йонеды
-    $\boxed{G/\ker f\cong\operatorname{Im}f.}$
+    $\boxed{G/\ker\varphi\cong\operatorname{Im}\varphi.}$
 \end{deferreddetail}
 \begin{remark}[Комментарий от лектора]
     В советское время про эту теорему даже сочинили стишок:
     \begin{quote}
-        Гомоморфный образ группы будь, во имя коммунизма, изоморфен факторгруппе по ядру гомомморфизма.
+        Гомоморфный образ группы будь, во имя коммунизма, изоморфен факторгруппе по ядру гомоморфизма.
     \end{quote}
 \end{remark}
 \begin{example}\leavevmode
-    \begin{center}
-        $sgn : S_n \rightarrow \{\pm 1\} \simeq \mathbb Z_2$\\
-        $\Im sgn = \{\pm 1\}$\\
-        $\ker sgn = A_n$
+    При $n\geq 2$: \begin{center}
+        $\operatorname{sgn} : S_n \rightarrow \{\pm 1\} \simeq \mathbb Z_2$\\
+        $\operatorname{Im}\operatorname{sgn} = \{\pm 1\}$\\
+        $\ker\operatorname{sgn} = A_n$\\
         $S_n/A_n \simeq \{\pm 1\} \simeq \mathbb Z_2$
     \end{center}
 \end{example}
@@ -666,6 +666,6 @@
     \begin{enumerate}
         \item $HK=KH\le G$
         \item $K\cap H \trianglelefteq H$
-        \item $HK / H \simeq H /(H\cap K)$
+        \item $HK / K \simeq H /(H\cap K)$
     \end{enumerate} 
 \end{theorem}

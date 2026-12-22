@@ -669,3 +669,48 @@
         \item $HK / K \simeq H /(H\cap K)$
     \end{enumerate} 
 \end{theorem}
+\begin{proof}
+    Пусть $\pi : G \rightarrow G/K$ - канонический эпиморфизм. Пусть $\varphi=\pi|_H$, тогда $\im\varphi = HK/K$, $\ker\varphi=K\cap H$, тогда по теореме
+    ~\ref{thm:gomomorf} $\im\varphi = HK/K \simeq H/\ker\varphi = H/(k\cap H)$.
+\end{proof}
+\begin{example}\lvm
+    \begin{center}
+        $G=S_4$\\
+        $H=S_3 = \{\sigma:\sigma(4)=4\}$\\
+        $K=V_4 = \{e,(12)(34), (13)(24), (14)(23)\}$\\
+        $V_4 \normeq S_4$\\
+        $H\cap K=\{e\}$\\
+        $HK=S_4$\\
+        $S_4/V_4 = HK/K \simeq H/(h\cap K) \simeq S_3$\\
+    \end{center}
+\end{example}
+\begin{definition}\lvm
+    Иногда вместо $G/K$ пишут $\overline{G}$, через $\overline{g}$ обозначают $\pi(g)$.
+\end{definition}
+\begin{theorem}[Теорема о соответствии (2 теорема об изоморфизме)]\label{thm:second_izomorf}\lvm
+    \begin{enumerate}
+        \item Пусть в группе $k\normeq G$. Тогда $\forall H: K\le H\le G$ имеем $\overline{H} = H/K \le \overline{G}$ и $H\rightarrow \overline{H}$ - биекция между $\{K\le H\le G\}$ и $\{\overline{H}: \overline{H}\le\overline{G}\}$.
+        \item Более того $H\normeq G \Leftrightarrow \overline{H} \normeq \overline{G}$, и в этом случае $G/H\simeq \overline{G}/\overline{H}$.
+    \end{enumerate}
+\end{theorem}
+\begin{proof}\lvm
+    \begin{enumerate}
+        \item Пусть $\pi : G \rightarrow G/K$ - канонический эпиморфизм. $\forall K \le H \le G,\quad \overline{H} = H/K=HK/K=\pi(H)\le\overline{G}$. 
+        Наоборот, если $L\le\overline{G}$, то $\pi^{-1}(L)\le G$, и при этом $\overline{\pi^{-1}(L)}=\pi(\pi^{-1}(L))=L$. Наоборот, $\pi^{-1}(\overline{H})=HK=H$. Что доказывает первую часть.
+        \item Если $H\normeq G$, то $\overline{H}\normeq\overline{G}$, т.к. $\overline{g^{-1}}\overline{H}\overline{g}=\overline{g^{-1}Hg} = \overline{H}$. В обратную сторону $\theta : \overline{G} \rightarrow \overline{G}/\overline{H}$ - канонический эпиморфизм. Пусть $\varphi = \theta \circ\pi$ - он тоже эпиморфизм, а значит $\im\varphi = \overline{G}/\overline{H}$, а $\ker \varphi = \pi^{-1}(\theta^{-1}(e))=\pi^{-1}(\overline{H})=H$. Значит $H\normeq G$ и по теореме~\ref{thm:gomomorf} $\overline G/\overline H \simeq G/H$.
+    \end{enumerate}
+\end{proof}
+\begin{example}\lvm
+    Пусть $k\mid n$, $G=\ZZ$, $K=n\ZZ$. $\overline{H}=k\ZZ_n \Rightarrow H = \pi^{-1}(k\ZZ_n)=k\ZZ$. Тогда $\ZZ_n/k/ZZ_n\simeq \ZZ/k\ZZ$.
+\end{example}
+\begin{remark}\lvm
+    $HK/K\simeq H/(K\cap H)$. Явный вид этого изоморфизма: $hK\rightarrow h(K\cap H)$.\\
+    $G/H\simeq \overline{G}/\overline{H}$. Явный вид: $gH\rightarrow \overline{g}\overline{H}$.
+\end{remark}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Действие группы на множестве.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

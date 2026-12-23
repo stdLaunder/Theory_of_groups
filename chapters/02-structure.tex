@@ -2,31 +2,31 @@
 \section{Произведение групп}
 \subsection{Прямое произведение групп}
 \begin{definition}
-    Пусть $A,B$ - группы, тогда (внешним) прямым произведением групп называется группа $G=A\times B$, с операцией $(a_1,b_1)(a_2,b_2)=(a_1a_2,b_1b_2)$
+    Пусть $A,B$ --- группы. Тогда (внешним) прямым произведением групп называется группа $G=A\times B$ с операцией $(a_1,b_1)(a_2,b_2)=(a_1a_2,b_1b_2)$.
 \end{definition}
-\begin{proposition}
+\begin{proposition}\lvm
     \begin{enumerate}
-        \item $A\simeq A\times \{e\} \normeq A\times B$
-        \item $A\times B \simeq B\times A$
+        \item $A\simeq A\times\{e\}\normeq A\times B$ (аналогично $\{e\}\times B\simeq B$ и $\{e\}\times B\normeq A\times B$).
+        \item $A\times B\simeq B\times A$.
         \item $A\times (B\times C) \simeq (A\times B)\times C$.
     \end{enumerate}
 \end{proposition}
 \begin{proposition}
-    Пусть $A_1 \normeq A$, $B_1\normeq B$. Тогда $A_1\times B_1 \normeq A\times B$, и $(A\times B)/(A_1\times B_1)\simeq (A/A_1)\times(B/B_1)$.
+    Пусть $A_1\normeq A$, $B_1\normeq B$. Тогда $A_1\times B_1\normeq A\times B$ и $(A\times B)/(A_1\times B_1)\simeq(A/A_1)\times(B/B_1)$.
 \end{proposition}
 \begin{proof}
-    Пусть $\pi_A, \pi_B$ - соответственные канонические эпиморфизмы, тогда определим $\pi : A\times B \rightarrow (A/A_1)\times (B/B_1)$, как $\pi(a,b)=(\pi_A(a), \pi_B(b))$. Ну сразу понятно, что $\pi$ - эпиморфизм, а значит осталось понять какое у него ядро, но его ядро $\ker\pi=\ker\pi_A\times\ker\pi_B=A_1\times B_1$. Но тогда по теореме~\ref{thm:gomomorf} получаем исходное.
+    Пусть $\pi_A,\pi_B$ --- соответствующие канонические эпиморфизмы. Тогда определим $\pi:A\times B\rightarrow(A/A_1)\times(B/B_1)$ по правилу $\pi(a,b)=(\pi_A(a),\pi_B(b))$. Ну, сразу понятно, что $\pi$ --- эпиморфизм, а значит, осталось понять, какое у него ядро. Но $\ker\pi=\ker\pi_A\times\ker\pi_B=A_1\times B_1$. Тогда по теореме~\ref{thm:gomomorf} получаем исходное утверждение.
 \end{proof}
 \begin{example}
-    В $A\times B$ бывают подгруппы, отличные от подгруп вида $A_1\times A_1$. Например в $A\times A$ есть подгруппа вида $S=\{(a,a): a\in A\}$.
+    В прямом произведении $A\times B$ могут быть подгруппы, отличные от подгрупп вида $A_1\times B_1$, где $A_1\le A$, $B_1\le B$. Например, в $A\times A$ при $A\ne\{e\}$ есть диагональная подгруппа $S=\{(a,a):a\in A\}$. Обе её проекции сюръективны, но $S\ne A\times A$.
 \end{example}
 \begin{corollary}
-    Пусть $G=A\times B$, тогда $G/A\simeq B$.
+    Пусть $G=A\times B$. Тогда $G/(A\times\{e\})\simeq B$. Отождествляя $A$ с $A\times\{e\}$, можно записать $G/A\simeq B$.
 \end{corollary}
 \begin{deferreddetail}[Прямое произведение как категорное произведение]{detail:prod}
-    Прямое произведение групп является произведением объектов 
-    в категории $\mathbf{Grp}$. Его универсальное свойство 
-    задаётся следующей коммутативной диаграммой:
+    Прямое произведение групп является произведением объектов
+    в категории $\Grp$. Его универсальное свойство
+    задаётся следующей коммутативной диаграммой (для любой группы $X$ и гомоморфизмов $f_i:X\to G_i$):
     \[
     \begin{tikzcd}[
         column sep=large,
@@ -46,67 +46,89 @@
     \]
 \end{deferreddetail}
 \begin{theorem}\label{thm:prod_criteria}
-    Пусть $G$ - группа, $A,B \normeq G$, причем $A\cap B =\{e\}$, $AB=G$. Тогда $G\simeq A\times B$.
+    Пусть $G$ --- группа, $A,B\normeq G$, причём $A\cap B=\{e\}$ и $AB=G$. Тогда $G\simeq A\times B$.
 \end{theorem}
 \begin{lemma}\label{lem:norm}
-    Пусть $A,B\normeq G$, $A\cap B=\{e\}$, тогда $\forall a\in A, b\in B \quad ab=ba$.
+    Пусть $A,B\normeq G$ и $A\cap B=\{e\}$. Тогда $\forall a\in A\ \forall b\in B\quad ab=ba$.
 \end{lemma}
 \begin{proof}
-    Действительно посмотрим на $b^a=aba^{-1}b^{1}=(a^{-1})^b$, Но из нормальности подгрупп тогда этот элемент должен лежать и в $A$ и в $B$, но тогда это $\{e\}$ и $ab=ba$. 
+    Действительно, рассмотрим элемент $aba^{-1}b^{-1}=(aba^{-1})b^{-1}=a(ba^{-1}b^{-1})$. Из нормальности $B$ он лежит в $B$, а из нормальности $A$ --- в $A$. Но тогда он лежит в $A\cap B=\{e\}$, то есть $aba^{-1}b^{-1}=e$ и $ab=ba$.
 \end{proof}
-\begin{proof}
-    Докажем теперь основное утверждение. Пусть $\varphi : A\times B \rightarrow G, \quad \varphi(a,b)=ab$. Из ~\ref{lem:norm} это гомоморфизм, а значит из того, что $\im \varphi = AB = G$, $\ker\varphi = \{(a,b): ab=e\} = {e,e}$, мы получаем что это просто изоморфизм.
+\begin{proof}[Доказательство теоремы~\ref{thm:prod_criteria}]
+    Докажем теперь основное утверждение. Пусть $\varphi:A\times B\rightarrow G$, $\varphi(a,b)=ab$. По лемме~\ref{lem:norm} это гомоморфизм. Так как $\im\varphi=AB=G$ и $\ker\varphi=\{(a,b):ab=e\}=\{(e,e)\}$ (ведь $a=b^{-1}\in A\cap B$), получаем, что это изоморфизм.
 \end{proof}
 \begin{definition}
-    В такой ситуации $G$ называется внутренним прямым произведением своих подгрупп $A,B$.
+    В такой ситуации $G$ называется внутренним прямым произведением своих подгрупп $A$ и $B$.
 \end{definition}
 \begin{definition}
-    Можно также определить прямое произведение семейства групп $\{A_\alpha\}_{\alpha\in I}$: $\prod_{\alpha\in I}A_\alpha = \{f:I\rightarrow \cup_\alpha A_\alpha:\forall\alpha\in I \quad f(x)\in A_\alpha\}$.
+    Можно также определить прямое произведение семейства групп $\{A_\alpha\}_{\alpha\in I}$:
+    \[
+        \prod_{\alpha\in I}A_\alpha
+        =\left\{f:I\rightarrow\bigcup_{\alpha\in I}A_\alpha:
+        \forall\alpha\in I\quad f(\alpha)\in A_\alpha\right\}.
+    \]
+    Операция задаётся поточечно: $(fg)(\alpha)=f(\alpha)g(\alpha)$.
 \end{definition}
 \begin{remark}
-    Часто, говоря об абелевых группах, прямое произведение называют прямой суммой и обозначают $\oplus$. В частности это буквально прямая сумма векторных пространств, рассмотренных как абелевые группы. В частности если $U\le V$ - линейные пространства, то на факторгруппе $V/U$ можно определить умножение на скаляр и получить прямое дополнение.
+    Для конечных семейств абелевых групп прямое произведение также называют прямой суммой и обозначают $\oplus$. Для бесконечного семейства прямая сумма состоит из семейств элементов, у которых лишь конечное число компонент отлично от нейтрального элемента, и, вообще говоря, не совпадает с прямым произведением. В частности, конечная прямая сумма векторных пространств соответствует прямому произведению их аддитивных групп. Если $U\le V$ --- подпространство линейного пространства, то на факторгруппе $V/U$ естественно определяется умножение на скаляр. Выбрав прямое дополнение $W$ к $U$, получаем $V=U\oplus W$ и $W\simeq V/U$; такой выбор, вообще говоря, не каноничен.
 \end{remark}
 \subsection{Полупрямое произведение групп}
 \begin{definition}
-    Пусть $A\normeq G$, $B\le G$, $AB=G$, $A\cap B =\{e\}$. Тогда $G$ называется полупрямым произведением $A,B$. Обозначается $A\rtimes B = G$ или $A\lsp B = G$.
+    Пусть $A\normeq G$, $B\le G$, $AB=G$ и $A\cap B=\{e\}$. Тогда $G$ называется внутренним полупрямым произведением $A$ и $B$. Обозначают $G=A\rtimes B$ или $G=A\lsp B$.
 \end{definition}
 \begin{remark}
-    $G/A=AB/A\simeq B/(A\cap B)=B$.
+    $G/A=AB/A\simeq B/(A\cap B)\simeq B$.
 \end{remark}
 \begin{example}\lvm
     \begin{enumerate}
-        \item При $n\ge 2$ $S_n=A_n \lsp <(12)>$.
-        \item $S_4=V_4\lsp S_3$
+        \item При $n\ge 2$ имеем $S_n=A_n\lsp\langle(1\,2)\rangle$.
+        \item $S_4=V_4\lsp S_3$, где $S_3$ --- стабилизатор точки $4$.
     \end{enumerate}
 \end{example}
 \begin{remark}
-    Если $|A||B|=|G|$, то из условий $AB=G$, $A\cap B =\{e\}$ достаточно проверить одно.
+    Если $G$ --- конечная группа, $A,B\le G$ и $|A||B|=|G|$, то из условий $AB=G$ и $A\cap B=\{e\}$ достаточно проверить одно.
 \end{remark}
 \begin{remark}
-    Если $g_1,g_2\in G$, то $g_1=a_1b_1$, $g_2=a_2b_2$. Заметим, что $B$ действует на $A$ сопряжениями. Пусть $\varphi : B\rightarrow \Aut A$, $b\rightarrow bab^{-1}$. Тогда $g_1g_2=a_1b_1a_2b_2=a_1\varphi_{b_1}(a_1)b_1b_2$.
+    Если $g_1,g_2\in G$, то $g_1=a_1b_1$, $g_2=a_2b_2$ для однозначно определённых $a_i\in A$, $b_i\in B$. Заметим, что $B$ действует на $A$ сопряжениями. Пусть $\varphi:B\rightarrow\Aut(A)$ --- гомоморфизм, заданный правилом $\varphi_b(a)=bab^{-1}$. Тогда
+    \[
+        g_1g_2=a_1b_1a_2b_2
+        =a_1(b_1a_2b_1^{-1})b_1b_2
+        =a_1\varphi_{b_1}(a_2)b_1b_2.
+    \]
 \end{remark}
 \begin{definition}
-    Пусть $A,B$ - группы, $\varphi : B \rightarrow\Aut A$. Тогда можно определить полупрямое произведение (подкрученное с помощью $\varphi$) $G=A\lsp_{\varphi} B$ следующим образом: множество $A\times B$, а операция $(a_1,b_1)(a_2,b_2)=(a_1\varphi_{b_1}(a_2),b_1b_2)$.
+    Пусть $A,B$ --- группы, $\varphi:B\rightarrow\Aut(A)$ --- гомоморфизм. Тогда можно определить (внешнее) полупрямое произведение (подкрученное с помощью $\varphi$) $G=A\lsp_\varphi B$ следующим образом: это множество $A\times B$ с операцией
+    \[
+        (a_1,b_1)(a_2,b_2)=(a_1\varphi_{b_1}(a_2),b_1b_2).
+    \]
 \end{definition}
 \begin{proposition}
-    $A\lsp_{\varphi} B$ - группа и она является полупрямым произведением своих подгрупп $A=A\times\{e\}$ и $B=\{e\}\times B$.
+    $A\lsp_\varphi B$ --- группа, и она является внутренним полупрямым произведением своих подгрупп $A\times\{e\}$ и $\{e\}\times B$, естественно изоморфных $A$ и $B$ соответственно.
 \end{proposition}
 \begin{proof}
     Докажем, что это действительно группа:
     \begin{enumerate}
-        \item $e=(e,e)$, т.к. $(a,b)(e,e)=(a\varphi_b(e),be)=(a,b)$, $(e,e)(a,b)=(e\varphi_e(a),eb)=(a,b)$, т.к. $\varphi_e$ - тождественный.
-        \item $(\varphi_{b^{-1}}(a^{-1}),b^{-1})(a,b)=(\varphi_{b^{-1}}(a^{-1})\varphi_{b^{-1}}(a),b^{-1}b)=(e,e)$ обратность справа аналогична.
-        \item 
-            \begin{center}
-                $(a_1,b_1)((a_2,b_2)(a_3,b_3))=(a_1,b_1)(a_2\varphi_{b_2}(a_3),b_2b_3)=(a_1\varphi_{b_1}(a_2\varphi_{b_2}(a_3)),b_1b_2b_3)$\\ 
-                $((a_1,b_1)(a_2,b_2))(a_3,b_3)=(a_1\varphi_{b_1}(a_2)\varphi_{b_1b_2}(a_3),b_1b_2b_3)$\\
-            \end{center}
-            Тоесть надо доказать $a_1\varphi_{b_1}(a_2\varphi_{b_2}(a_3))=a_1\varphi_{b_1}(a_2)\varphi_{b_1b_2}(a_3)$, что очевидно, т.к. $\varphi_{xy}=\varphi_x(\varphi_y)$.
+        \item Нейтральный элемент $e_G=(e_A,e_B)$, так как $(a,b)(e,e)=(a\varphi_b(e),be)=(a,b)$ и $(e,e)(a,b)=(e\varphi_e(a),eb)=(a,b)$, поскольку $\varphi_e=\operatorname{id}_A$.
+        \item $(\varphi_{b^{-1}}(a^{-1}),b^{-1})(a,b)=(\varphi_{b^{-1}}(a^{-1})\varphi_{b^{-1}}(a),b^{-1}b)=(e,e)$. Проверка того, что этот элемент также является правым обратным к $(a,b)$, аналогична.
+        \item Ассоциативность:
+            \begin{align*}
+                (a_1,b_1)((a_2,b_2)(a_3,b_3))
+                &=(a_1,b_1)(a_2\varphi_{b_2}(a_3),b_2b_3)\\
+                &=(a_1\varphi_{b_1}(a_2\varphi_{b_2}(a_3)),b_1b_2b_3),\\
+                ((a_1,b_1)(a_2,b_2))(a_3,b_3)
+                &=(a_1\varphi_{b_1}(a_2)\varphi_{b_1b_2}(a_3),b_1b_2b_3).
+            \end{align*}
+            То есть надо доказать, что $a_1\varphi_{b_1}(a_2\varphi_{b_2}(a_3))=a_1\varphi_{b_1}(a_2)\varphi_{b_1b_2}(a_3)$, что очевидно, так как $\varphi_{b_1}$ --- автоморфизм и $\varphi_{xy}=\varphi_x\circ\varphi_y$.
     \end{enumerate}
-    Осталось доказать, что она действительно является прямым произведением. Пусть $\pi : G \rightarrow B$, $\pi(a,b)=b$ - такой гомоморфизм. $\ker\pi = A$, а значит $A$ нормальна $G$, ну осталось заметить, что пересечение этих подгрупп тривиальна.
+    Осталось доказать, что $G$ действительно является внутренним полупрямым произведением. Рассмотрим гомоморфизм $\pi:G\rightarrow B$, $\pi(a,b)=b$. Тогда $\ker\pi=A\times\{e\}$, а значит, эта подгруппа нормальна в $G$. Множество $\{e\}\times B$ также является подгруппой. Пересечение этих подгрупп тривиально, а $(a,b)=(a,e)(e,b)$, что и даёт необходимое утверждение.
 \end{proof}
 \begin{deferreddetail}[Категорный взгляд на полупрямое произведение]{detail:grot}
-    Пусть группа $H$ действует на некоторой группе автоморфизмами $\rho : H \rightarrow \Aut(N)$, т.е. существует функтор $F : \mathbf BH \rightarrow \Grp, \quad F(*)=N$. Мы хотим объединить группы $N,H$ в одну так, чтобы это действие стало сопряжением, откуда однозначно получается наша формула для произведения. Соответственно получается универсальное свойство:
+    Пусть группа $H$ действует на группе $N$ автоморфизмами: $\rho:H\rightarrow\Aut(N)$, то есть существует функтор $F:\mathbf BH\rightarrow\Grp$, $F(*)=N$, $F(h)=\rho(h)$. Мы хотим объединить группы $N$ и $H$ в одну так, чтобы это действие стало сопряжением, откуда однозначно получается наша формула для произведения. Соответственно, получается следующее универсальное свойство: для любой группы $X$ и любых гомоморфизмов $f:N\to X$, $g:H\to X$, удовлетворяющих условию совместимости
+    \[
+        g(h)f(n)g(h)^{-1}=f(\rho(h)(n))
+        \qquad(n\in N,\ h\in H),
+    \]
+    существует единственный гомоморфизм $\varphi:N\rtimes_\rho H\to X$, для которого следующая диаграмма коммутативна:
     \[
     \begin{tikzcd}[
         column sep=large,
@@ -123,33 +145,43 @@
         \& X \&
     \end{tikzcd}
     \]
-    Другой способ смотреть на полупрямое произведение это вспомнить про уже знакомую нам конструкцию Гротендика (в случае когда функтор идет в $\Set$ мы уже получали её когда смотрели на группоид действия):
-    Пусть $F: \mathbf BH \rightarrow \Grp, \quad F(*)=\mathbf BN$. Построим категорию $\int_{\mathbf BH}F$ её объектами будут $(c,x)$, где $x\in F(c)$, а морфизмами $(c,x)\rightarrow (d,y)$ пары $(f:c\rightarrow d, u: F(f)(x)\rightarrow y)$, тогда $\int_{\mathbf BH}F = \mathbf B(N\lsp_\rho H)$.\\
-    \textit{Здесь планируется какое нибудь хорошее рассуждение про то, что мы уже понимаем как в этой категории выглядят стабилизаторы и тп, но я пока не успел об этом подумать.}
+    Здесь $i_N(n)=(n,e)$, $i_H(h)=(e,h)$ и $\varphi(n,h)=f(n)g(h)$. Единственность следует из разложения $(n,h)=(n,e)(e,h)$, а условие совместимости гарантирует, что $\varphi$ является гомоморфизмом.
+
+    Другой способ смотреть на полупрямое произведение --- вспомнить про уже знакомую нам конструкцию Гротендика (в случае, когда функтор идёт в $\Set$, мы уже получали её, когда смотрели на группоид действия):
+    Пусть $\widetilde F:\mathbf BH\rightarrow\mathbf{Cat}$ --- функтор, заданный $\widetilde F(*)=\mathbf BN$ и $\widetilde F(h)=\mathbf B(\rho(h))$. Построим категорию $\int_{\mathbf BH}\widetilde F$. Её объектами будут пары $(c,x)$, где $x\in\operatorname{Ob}(\widetilde F(c))$, а морфизмами $(c,x)\rightarrow(d,y)$ --- пары $(f:c\rightarrow d,\ u:\widetilde F(f)(x)\rightarrow y)$. В нашем случае объект единственный, а морфизм можно записать в виде $(n,h)$, где $h\in H$, $n\in N$. Композиция в этих обозначениях имеет вид
+    \[
+        (n_1,h_1)\circ(n_2,h_2)
+        =(n_1\rho(h_1)(n_2),h_1h_2).
+    \]
+    Таким образом, $\int_{\mathbf BH}\widetilde F\cong\mathbf B(N\lsp_\rho H)$.\\
+    \textit{Здесь планируется какое-нибудь хорошее рассуждение про то, что мы уже понимаем, как в этой категории выглядят стабилизаторы и т.~п., но я пока не успел об этом подумать.}
 \end{deferreddetail}
-\section{Коммутант и Коммутатор}
+\section{Коммутант и коммутатор}
 \begin{definition}
-    Пусть $G$ - группа, $x,y\in G$. Их коммутатор - это $[x,y]=xyx^{-1}y^{-1}$.
+    Пусть $G$ --- группа, $x,y\in G$. Их коммутатор --- это $[x,y]=xyx^{-1}y^{-1}$.
 \end{definition}
-\begin{proposition}
-    \item $xy =[x,y]yx$
-    \item $\forall g\in G [x^g,y^g]=[x,y]^g$
+\begin{proposition}\lvm
+    Для любых $x,y\in G$ справедливы следующие утверждения:
+    \begin{enumerate}
+        \item $xy=[x,y]yx$.
+        \item $\forall g\in G\quad [x^g,y^g]=[x,y]^g$.
+    \end{enumerate}
 \end{proposition}
 \begin{remark}
-    Если $\varphi$ - гомоморфизм в абелеву группу, то $\forall x,y\in G \quad [x,y]\in \ker\varphi$.
+    Если $\varphi$ --- гомоморфизм группы $G$ в абелеву группу, то $\forall x,y\in G\quad[x,y]\in\ker\varphi$.
 \end{remark}
 \begin{definition}
-    Пусть $G$ - группа. Коммутантом $G$ называется $G'=<[x,y]:x,y\in G>$
+    Пусть $G$ --- группа. Коммутантом $G$ называется подгруппа $G'=\langle[x,y]:x,y\in G\rangle$.
 \end{definition}
 \begin{definition}
-    Пусть $G$ - группа, $H,K\le G$. Взаимный коммутант $K,H$ называется $[K,H]=<[k,h]:k\in K, h\in H>$.
+    Пусть $G$ --- группа, $H,K\le G$. Взаимным коммутантом подгрупп $K$ и $H$ называется подгруппа $[K,H]=\langle[k,h]:k\in K,\ h\in H\rangle$.
 \end{definition}
 \begin{definition}
-    $G^{(n)}=[G^{(n-1)},G]$, $G^{(0)}=G$.
+    Положим $G^{(0)}=G$ и $G^{(n)}=[G^{(n-1)},G]$ при $n\ge 1$. Это члены нижнего центрального ряда в нумерации с нуля.
 \end{definition}
 \begin{proposition}
-    Пусть $\varphi : G \rightarrow H$, тогда $\varphi(G')\le H'$, более того, если $\varphi$ - эпиморфизм, то $\varphi(G')=H'$.
+    Пусть $\varphi:G\rightarrow H$ --- гомоморфизм. Тогда $\varphi(G')\le H'$. Более того, если $\varphi$ --- эпиморфизм, то $\varphi(G')=H'$.
 \end{proposition}
 \begin{proof}
-    $\forall x,y \in G \varphi([x,y])=[\varphi(x),\varphi(y)]\in H'$, если же $\varphi$ - эпиморфизм, то $\forall z,t \in H \exists x,y \in G \quad \varphi(x)=z, \varphi(y)=t$ тогда $[z,t]=\varphi([x,y])\in\varphi (G')$.
+    Для любых $x,y\in G$ имеем $\varphi([x,y])=[\varphi(x),\varphi(y)]\in H'$. Следовательно, $\varphi(G')\le H'$. Если же $\varphi$ --- эпиморфизм, то для любых $z,t\in H$ существуют $x,y\in G$ такие, что $\varphi(x)=z$ и $\varphi(y)=t$. Тогда $[z,t]=\varphi([x,y])\in\varphi(G')$, а значит, $H'\le\varphi(G')$.
 \end{proof}

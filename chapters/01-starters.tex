@@ -20,10 +20,10 @@
     Обратный к $a$ элемент обозначается $a^{-1}$.
 \end{definition}
 \begin{deferreddetail}[Группа как категория]{category:group}
-    Группу можно также рассматривать как категорию из одного объекта, 
-    в которой элементы группы - морфизмы этой категории. Такую категорию обозначают $\mathbf BG$\\
-    Также можно рассматривать категорию где класс объектов - класс групп, а
-    морфизмы - гомоморфизмы групп. Такую категорию обозначают $\mathbf{GRP}$.
+    Группу можно также рассматривать как категорию из одного объекта,
+    в которой элементы группы --- морфизмы этой категории. Такую категорию обозначают $\mathbf BG$.\\
+    Также можно рассматривать категорию, где класс объектов --- класс групп, а
+    морфизмы --- гомоморфизмы групп. Такую категорию обозначают $\mathbf{GRP}$.
 \end{deferreddetail}
 \begin{proposition}
     Нейтральный элемент в группе единственен. У каждого элемента группы
@@ -102,17 +102,17 @@
     Всякая группа порядка $n$ изоморфна некоторой подгруппе $S_n$.
 \end{theorem}
 \begin{proof}
-    Для каждого $g$ рассмотрим отображение 
+    Для каждого $g\in G$ рассмотрим отображение
     \begin{center}
         $L_g:G\rightarrow G, \quad x\mapsto gx$.
     \end{center}
-    Заметим, что $L_g \in \operatorname{Sym}(G)$, действительно, оно переставляет
-    элементы $G$ и не склеивает никакие 2 (т.к. $L_g\circ L_{g^{-1}}=L_{g^{-1}}\circ L_g=\operatorname{id}_G$).
+    Заметим, что $L_g\in\operatorname{Sym}(G)$: действительно, оно переставляет
+    элементы $G$ и не склеивает никакие два элемента (так как $L_g\circ L_{g^{-1}}=L_{g^{-1}}\circ L_g=\operatorname{id}_G$).
     Тогда рассмотрим отображение $\varphi: G \rightarrow \operatorname{Sym}(G), \quad \varphi(g) = L_g$.
-    Оно очевидно является гомоморфизмом и более того этот гомоморфизм инъективен, т.к. если $g \in \operatorname{ker}\varphi$,
-    то $g=ge=L_g(e)=e$, а значит $\operatorname{ker}\varphi = \{e\}$ и тогда по теореме~\ref{thm:gomomorf}:
+    Оно, очевидно, является гомоморфизмом, и, более того, этот гомоморфизм инъективен, так как, если $g\in\operatorname{ker}\varphi$,
+    то $g=ge=L_g(e)=e$, а значит, $\operatorname{ker}\varphi=\{e\}$. Тогда по теореме~\ref{thm:gomomorf}:
     \begin{center}
-    $\boxed{G\simeq\operatorname{Im}\varphi \leqslant\operatorname{Sym}(G).}$
+        $\boxed{G\simeq\operatorname{Im}\varphi\leqslant\operatorname{Sym}(G)}$.
     \end{center}
 \end{proof}
 \begin{deferreddetail}[Теорема Кэли как вложение Йонеды]{category:Kely}
@@ -121,15 +121,15 @@
     \begin{center}
         $Y:\mathbf BG\hookrightarrow [\mathbf BG^{op},\mathbf{Set}]$
     \end{center}
-    является полным и строгим, он переводит наш единственный объект
-    в функтор $h_*=\operatorname{Hom}_{\mathbf BG} (-,*)$. В частности
-    сам объект он переводит во всю группу, а каждому морфизму $g$ 
+    является полным и строгим. Он переводит наш единственный объект
+    в функтор $h_*=\operatorname{Hom}_{\mathbf BG}(-,*)$. В частности,
+    $h_*(*)=G$, а каждому морфизму $g$ функтор Йонеды
     сопоставляет естественное преобразование.\\
-    Из полноты и строгости получаем $G\cong\operatorname{Aut}(h_*)$, но 
-    с другой стороны, автоморфизм функтора задается однозначно своей естественной 
+    Из полноты и строгости получаем $G\cong\operatorname{Aut}(h_*)$, но,
+    с другой стороны, автоморфизм функтора задаётся однозначно своей естественной
     компонентой, которая является перестановкой $G$. Получаем вложение
     \begin{center}
-    $\boxed{G\xrightarrow{\sim}\operatorname{Aut}(h_*)\hookrightarrow\operatorname{Sym}(G)}$
+        $\boxed{G\xrightarrow{\sim}\operatorname{Aut}(h_*)\hookrightarrow\operatorname{Sym}(G)}$.
     \end{center}
 \end{deferreddetail}
 
@@ -509,50 +509,50 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{definition}
-    Пусть $G$, $H$ - группы. Гомоморфизмом $G$ в $H$ называется отображение 
-    $\varphi : G \rightarrow H$ такое, что 
+    Пусть $G$, $H$ --- группы. Гомоморфизмом $G$ в $H$ называется отображение
+    $\varphi:G\rightarrow H$, такое, что
     \begin{center}
-        $\forall g_1, g_2 \in G \quad \varphi(g_1g_2)=\varphi(g_1)\varphi(g_2)$
+        $\forall g_1,g_2\in G\quad \varphi(g_1g_2)=\varphi(g_1)\varphi(g_2)$.
     \end{center}
 \end{definition}
 \begin{remark}
     Также в дальнейшем будем использовать такую терминологию:
     \begin{enumerate}
-        \item Эпиморфизм - это сюръективный гомоморфизм
-        \item Мономорфизм - это инъективный гомоморфизм
-        \item Изоморфизм - это биективный гомоморфизм
-        \item Эндоморфизм - это гомоморфизм группы в себя
-        \item Автоморфизм - это изоморфизм группы в себя
+        \item Эпиморфизм --- это сюръективный гомоморфизм.
+        \item Мономорфизм --- это инъективный гомоморфизм.
+        \item Изоморфизм --- это биективный гомоморфизм.
+        \item Эндоморфизм --- это гомоморфизм группы в себя.
+        \item Автоморфизм --- это изоморфизм группы в себя.
     \end{enumerate}
 \end{remark}
 \begin{proposition}
-    Пусть $\varphi : G_1 \rightarrow G_2$ - гомоморфизм. Тогда верны 2 утверждения:
+    Пусть $\varphi : G_1 \rightarrow G_2$ --- гомоморфизм. Тогда верны два утверждения:
     \begin{enumerate}
-        \item $\varphi(e_1)=e_2$ - нейтральный элемент переходит в нейтральный
+        \item $\varphi(e_1)=e_2$ --- нейтральный элемент переходит в нейтральный.
         \item $\forall a \in G_1 \quad \varphi(a^{-1})=\varphi(a)^{-1}$.
     \end{enumerate}
 \end{proposition}
 \begin{definition}
-    Пусть $G$, $H$ - группы, $\varphi : G \rightarrow H$ - гомоморфизм. Тогда:
+    Пусть $G$, $H$ --- группы, $\varphi : G \rightarrow H$ --- гомоморфизм. Тогда:
     \begin{enumerate}
-        \item Образом $\varphi$ называется $\operatorname{Im}\varphi :=\{\varphi(g): g\in G\} = \varphi(G)$
-        \item Ядром $\varphi$ называется $\ker\varphi :=\{g\in G : \varphi(g)= e\} = \varphi^{-1}(\{e\})$
+        \item Образом $\varphi$ называется $\operatorname{Im}\varphi:=\{\varphi(g):g\in G\}=\varphi(G)$.
+        \item Ядром $\varphi$ называется $\ker\varphi:=\{g\in G:\varphi(g)=e_H\}=\varphi^{-1}(\{e_H\})$.
     \end{enumerate}
 \end{definition}
 \begin{proposition}\label{prop_about_ker}
-    Если $\varphi(g) = h$, то $\varphi^{-1}(\{h\}) = g\operatorname{ker}\varphi= \operatorname{ker}\varphi \cdot g$
+    Если $\varphi(g)=h$, то $\varphi^{-1}(\{h\})=g\operatorname{ker}\varphi=\operatorname{ker}\varphi\cdot g$.
 \end{proposition}
 \begin{proof}
     TODO
 \end{proof}
 \begin{corollary}
-    Пусть $G$, $H$ - группы, $\varphi : G \rightarrow H$ - гомоморфизм. Тогда:
+    Пусть $G$, $H$ --- группы, $\varphi : G \rightarrow H$ --- гомоморфизм. Тогда:
     \begin{center}
-        $\varphi$ - мономорфизм $\Leftrightarrow$ $\operatorname{ker}\varphi=\{e\}$
+        $\varphi$~--- мономорфизм $\Leftrightarrow$ $\operatorname{ker}\varphi=\{e\}$.
     \end{center}
 \end{corollary}
 \begin{proof}
-    Если ядро более чем из одного элемента, то всё ядро переходит в $e$ и инъективности нет. 
+    Если ядро состоит более чем из одного элемента, то всё ядро переходит в $e_H$, и инъективности нет.
     Если же ядро состоит из одного элемента, то для любого $g\in G$ при $h=\varphi(g)$ имеем $\varphi^{-1}(\{h\}) = \{g\}$ по предложению~\ref{prop_about_ker}.
 \end{proof}
 \begin{definition}
@@ -561,39 +561,39 @@
 \begin{proposition}
     Пусть $\varphi\in\operatorname{Hom}(G,H)$. Тогда
     \begin{enumerate}
-        \item $\operatorname{Im}\varphi \le H$
-        \item $\forall H_1 \le H \quad \varphi^{-1}(H_1) \le G$
-        \item $\operatorname{ker}\varphi \trianglelefteq G$
+        \item $\operatorname{Im}\varphi\le H$.
+        \item $\forall H_1\le H\quad \varphi^{-1}(H_1)\le G$.
+        \item $\operatorname{ker}\varphi\trianglelefteq G$.
     \end{enumerate}
 \end{proposition}
 \begin{proof}\leavevmode
     \begin{enumerate}
-        \item Ну просто $\varphi(g)\cdot\varphi(h)=\varphi(gh)\quad \varphi(g^{-1})=\varphi(g)^{-1}$, значит есть замкнутость.
-        \item Абсолютно аналогично: $\varphi^{-1}(\{g\})\cdot\varphi^{-1}(\{h\})\subseteq\varphi^{-1}(\{gh\})$ и $\varphi^{-1}(\{g^{-1}\})=(\varphi^{-1}(\{g\}))^{-1}$.
-        \item Мы уже знаем, что ядро — это подгруппа, а его левые смежные классы совпадают с правыми по предложению~\ref{prop_about_ker}
+        \item Ну, просто $\varphi(g)\cdot\varphi(h)=\varphi(gh)$ и $\varphi(g^{-1})=\varphi(g)^{-1}$, значит, есть замкнутость.
+        \item Абсолютно аналогично: $\varphi^{-1}(\{g\})\cdot\varphi^{-1}(\{h\})\subseteq\varphi^{-1}(\{gh\})$ и $\varphi^{-1}(\{g^{-1}\})=(\varphi^{-1}(\{g\}))^{-1}$ для $g,h\in H_1$.
+        \item Мы уже знаем, что ядро --- это подгруппа, а его левые смежные классы совпадают с правыми по предложению~\ref{prop_about_ker}.
     \end{enumerate}
 \end{proof}
 \begin{remark}
-    Пусть $G_1\le G$, тогда $\varphi(G_1) \le H$
+    Пусть $G_1\le G$. Тогда $\varphi(G_1)\le H$.
 \end{remark}
 \begin{remark}
-    Если $H_1\le H$, то $H_1$ образ какого-то гомоморфизма.
+    Если $H_1\le H$, то $H_1$ --- образ какого-то гомоморфизма.
 \end{remark}
-Ближайшая наша цель: доказать, что любая нормальная подгруппа - ядро какого-то гомоморфизма.
+Ближайшая наша цель --- доказать, что любая нормальная подгруппа --- ядро какого-то гомоморфизма.
 \begin{theorem}
-    Пусть $G$ - группа, $K\trianglelefteq G$. Тогда $(G/K,\cdot)$ - тоже группа, где
+    Пусть $G$ --- группа, $K\trianglelefteq G$. Тогда $(G/K,\cdot)$ --- тоже группа, где
     \begin{center}
-        $aK\cdot bK = abKK=abK$
+        $aK\cdot bK=aKbK=abKK=abK$.
     \end{center}
 \end{theorem}
 \begin{proof}
-    Все аксиомы тривиальны $(aK\cdot bK)\cdot cK = abcK = aK\cdot (bK\cdot cK)$, $a^{-1}K\cdot aK = K = aK\cdot a^{-1}K$
+    Все аксиомы тривиальны: $(aK\cdot bK)\cdot cK=abcK=aK\cdot(bK\cdot cK)$, нейтральный элемент --- $K$, а $a^{-1}K\cdot aK=K=aK\cdot a^{-1}K$.
 \end{proof}
 \begin{definition}
     Полученная группа называется фактором $G$ по $K$.
 \end{definition}
 \begin{deferreddetail}[Универсальное свойство факторгруппы]{detail:quotient-universal}
-    Пусть $G$ — группа, $N\trianglelefteq G$ и $\pi\colon G\to G/N$ —
+    Пусть $G$ --- группа, $N\trianglelefteq G$ и $\pi\colon G\to G/N$ ---
     каноническая проекция. Для любой группы $H$ и любого гомоморфизма
     $f\colon G\to H$ такого, что $N\subseteq\ker f$, существует
     единственный гомоморфизм $\overline{f}\colon G/N\to H$,
@@ -608,12 +608,12 @@
 \end{deferreddetail}
 \begin{example}\leavevmode
     \begin{enumerate}
-        \item $G/\{e\}\cong G$
-        \item $\mathbb Z_n \cong \mathbb Z/n\mathbb Z$
+        \item $G/\{e\}\cong G$.
+        \item $\mathbb Z_n\cong\mathbb Z/n\mathbb Z$.
     \end{enumerate}
 \end{example}
 \begin{proposition}
-    Если $K\trianglelefteq G$, то $\pi : G \rightarrow G/K$, $\pi(g) = gK$ - эпиморфизм.
+    Если $K\trianglelefteq G$, то $\pi:G\rightarrow G/K$, $\pi(g)=gK$ --- эпиморфизм.
 \end{proposition}
 \begin{proof}
     Тривиально из определения операций.
@@ -623,10 +623,10 @@
 \end{remark}
 \begin{theorem}[Основная теорема о гомоморфизме]\label{thm:gomomorf}\leavevmode
     \begin{enumerate}
-        \item Если $G$ - группа, $K$ - нормальная подгруппа, то существует канонический эпиморфизм $\pi : G \rightarrow G/K$, $\operatorname{ker}\pi = K$.
-        \item Пусть есть произвольный гомоморфизм $\varphi : G \rightarrow H$ тогда $\operatorname{Im}\varphi \simeq G/\operatorname{ker}\varphi$.
+        \item Если $G$ --- группа, $K$ --- нормальная подгруппа, то существует канонический эпиморфизм $\pi:G\rightarrow G/K$, $\operatorname{ker}\pi=K$.
+        \item Пусть есть произвольный гомоморфизм $\varphi:G\rightarrow H$. Тогда $\operatorname{Im}\varphi\simeq G/\operatorname{ker}\varphi$.
     \end{enumerate}
-    Более того, существует изоморфизм $\theta : G/\ker \varphi \rightarrow \operatorname{Im}\varphi$ такой, что следующая диаграмма коммутативна ($i$ — включение):\\
+    Более того, существует изоморфизм $\theta:G/\ker\varphi\rightarrow\operatorname{Im}\varphi$ такой, что следующая диаграмма коммутативна ($i$ --- включение):\\
     \begin{tikzcd}[column sep=large, row sep=large, ampersand replacement=\&]
         G \arrow[r, "\pi"] \arrow[d, "\varphi"']
         \& G/\ker\varphi \arrow[d, dashed, "\theta"] \\
@@ -635,17 +635,17 @@
 \end{theorem}
 \begin{proof}\leavevmode
     \begin{enumerate}
-        \item $\ker\pi = \{g:gK=K\} = K$
-        \item Предъявим этот изоморфизм явно $\theta(g\ker\varphi):=\varphi(g)$ по предложению~\ref{prop_about_ker}. Но это биекция, которая тривиально сохраняет операции.
+        \item $\ker\pi=\{g\in G:gK=K\}=K$.
+        \item Предъявим этот изоморфизм явно: $\theta(g\ker\varphi):=\varphi(g)$ по предложению~\ref{prop_about_ker}. Но это биекция, которая тривиально сохраняет операции.
     \end{enumerate}
 \end{proof}
-\begin{deferreddetail}[Основная теорема о гомоморфизме как следствие Леммы Йонеды]{detail:gomomorf_yoneda}
+\begin{deferreddetail}[Основная теорема о гомоморфизме как следствие леммы Йонеды]{detail:gomomorf_yoneda}
     Группы $G/\ker\varphi$ и $\operatorname{Im}\varphi$ представляют один и тот же функтор:
     \begin{center}
-        $F(K) = \{u\in\operatorname{Hom}(G,K)\mid\ker\varphi \subseteq \ker u\}$
+        $F(K)=\{u\in\operatorname{Hom}(G,K)\mid\ker\varphi\subseteq\ker u\}$.
     \end{center}
-    А значит по лемме Йонеды
-    $\boxed{G/\ker\varphi\cong\operatorname{Im}\varphi.}$
+    А значит, по лемме Йонеды
+    $\boxed{G/\ker\varphi\cong\operatorname{Im}\varphi}$.
 \end{deferreddetail}
 \begin{remark}[Комментарий от лектора]
     В советское время про эту теорему даже сочинили стишок:
@@ -664,99 +664,99 @@
 \begin{theorem}[Первая теорема об изоморфизме]\label{thm:first_izomorf}
     Пусть $K \trianglelefteq G$, $H \le G$. Тогда
     \begin{enumerate}
-        \item $HK=KH\le G$
-        \item $K\cap H \trianglelefteq H$
-        \item $HK / K \simeq H /(H\cap K)$
+        \item $HK=KH\le G$.
+        \item $K\cap H\trianglelefteq H$.
+        \item $HK/K\simeq H/(H\cap K)$.
     \end{enumerate} 
 \end{theorem}
 \begin{proof}
-    Пусть $\pi : G \rightarrow G/K$ - канонический эпиморфизм. Пусть $\varphi=\pi|_H$, тогда $\im\varphi = HK/K$, $\ker\varphi=K\cap H$, тогда по теореме
-    ~\ref{thm:gomomorf} $\im\varphi = HK/K \simeq H/\ker\varphi = H/(k\cap H)$.
+    Пусть $\pi:G\rightarrow G/K$ --- канонический эпиморфизм. Пусть $\varphi=\pi|_H$. Тогда $\im\varphi=HK/K$, $\ker\varphi=K\cap H$, а значит, по теореме
+    ~\ref{thm:gomomorf} $\im\varphi=HK/K\simeq H/\ker\varphi=H/(K\cap H)$.
 \end{proof}
 \begin{example}\lvm
     \begin{center}
         $G=S_4$\\
-        $H=S_3 = \{\sigma:\sigma(4)=4\}$\\
+        $H\simeq S_3,\quad H=\{\sigma\in S_4:\sigma(4)=4\}$\\
         $K=V_4 = \{e,(12)(34), (13)(24), (14)(23)\}$\\
         $V_4 \normeq S_4$\\
         $H\cap K=\{e\}$\\
         $HK=S_4$\\
-        $S_4/V_4 = HK/K \simeq H/(h\cap K) \simeq S_3$\\
+        $S_4/V_4=HK/K\simeq H/(H\cap K)\simeq S_3$.
     \end{center}
 \end{example}
 \begin{definition}\lvm
-    Иногда вместо $G/K$ пишут $\overline{G}$, через $\overline{g}$ обозначают $\pi(g)$.
+    Иногда вместо $G/K$ пишут $\overline{G}$, а через $\overline{g}$ обозначают $\pi(g)$.
 \end{definition}
-\begin{theorem}[Теорема о соответствии (2 теорема об изоморфизме)]\label{thm:second_izomorf}\lvm
+\begin{theorem}[Теорема о соответствии (вторая теорема об изоморфизме)]\label{thm:second_izomorf}\lvm
     \begin{enumerate}
-        \item Пусть в группе $k\normeq G$. Тогда $\forall H: K\le H\le G$ имеем $\overline{H} = H/K \le \overline{G}$ и $H\rightarrow \overline{H}$ - биекция между $\{K\le H\le G\}$ и $\{\overline{H}: \overline{H}\le\overline{G}\}$.
-        \item Более того $H\normeq G \Leftrightarrow \overline{H} \normeq \overline{G}$, и в этом случае $G/H\simeq \overline{G}/\overline{H}$.
+        \item Пусть $K\normeq G$. Тогда для любой подгруппы $H$, где $K\le H\le G$, имеем $\overline{H}=H/K\le\overline{G}$, а $H\mapsto\overline{H}$ --- биекция между $\{H:K\le H\le G\}$ и $\{\overline{H}:\overline{H}\le\overline{G}\}$.
+        \item Более того, для $K\le H\le G$ выполнено $H\normeq G\Leftrightarrow\overline{H}\normeq\overline{G}$, и в этом случае $G/H\simeq\overline{G}/\overline{H}$.
     \end{enumerate}
 \end{theorem}
 \begin{proof}\lvm
     \begin{enumerate}
-        \item Пусть $\pi : G \rightarrow G/K$ - канонический эпиморфизм. $\forall K \le H \le G,\quad \overline{H} = H/K=HK/K=\pi(H)\le\overline{G}$. 
-        Наоборот, если $L\le\overline{G}$, то $\pi^{-1}(L)\le G$, и при этом $\overline{\pi^{-1}(L)}=\pi(\pi^{-1}(L))=L$. Наоборот, $\pi^{-1}(\overline{H})=HK=H$. Что доказывает первую часть.
-        \item Если $H\normeq G$, то $\overline{H}\normeq\overline{G}$, т.к. $\overline{g^{-1}}\overline{H}\overline{g}=\overline{g^{-1}Hg} = \overline{H}$. В обратную сторону $\theta : \overline{G} \rightarrow \overline{G}/\overline{H}$ - канонический эпиморфизм. Пусть $\varphi = \theta \circ\pi$ - он тоже эпиморфизм, а значит $\im\varphi = \overline{G}/\overline{H}$, а $\ker \varphi = \pi^{-1}(\theta^{-1}(e))=\pi^{-1}(\overline{H})=H$. Значит $H\normeq G$ и по теореме~\ref{thm:gomomorf} $\overline G/\overline H \simeq G/H$.
+        \item Пусть $\pi:G\rightarrow G/K$ --- канонический эпиморфизм. Для любой подгруппы $K\le H\le G$ имеем $\overline{H}=H/K=HK/K=\pi(H)\le\overline{G}$.
+        Наоборот, если $L\le\overline{G}$, то $K\le\pi^{-1}(L)\le G$, и при этом $\overline{\pi^{-1}(L)}=\pi(\pi^{-1}(L))=L$. С другой стороны, $\pi^{-1}(\overline{H})=HK=H$, что доказывает первую часть.
+        \item Если $H\normeq G$, то $\overline{H}\normeq\overline{G}$, так как $\overline{g^{-1}}\overline{H}\overline{g}=\overline{g^{-1}Hg}=\overline{H}$. В обратную сторону: пусть $\overline{H}\normeq\overline{G}$ и $\theta:\overline{G}\rightarrow\overline{G}/\overline{H}$ --- канонический эпиморфизм. Пусть $\varphi=\theta\circ\pi$ --- он тоже эпиморфизм, а значит, $\im\varphi=\overline{G}/\overline{H}$, а $\ker\varphi=\pi^{-1}(\ker\theta)=\pi^{-1}(\overline{H})=H$. Значит, $H\normeq G$, и по теореме~\ref{thm:gomomorf} $\overline{G}/\overline{H}\simeq G/H$.
     \end{enumerate}
 \end{proof}
 \begin{example}\lvm
-    Пусть $k\mid n$, $G=\ZZ$, $K=n\ZZ$. $\overline{H}=k\ZZ_n \Rightarrow H = \pi^{-1}(k\ZZ_n)=k\ZZ$. Тогда $\ZZ_n/k/ZZ_n\simeq \ZZ/k\ZZ$.
+    Пусть $k\mid n$, $G=\ZZ$, $K=n\ZZ$. Тогда $\overline{H}=k\ZZ_n\Rightarrow H=\pi^{-1}(k\ZZ_n)=k\ZZ$. Получаем $\ZZ_n/(k\ZZ_n)\simeq\ZZ/k\ZZ$.
 \end{example}
 \begin{remark}\lvm
-    $HK/K\simeq H/(K\cap H)$. Явный вид этого изоморфизма: $hK\rightarrow h(K\cap H)$.\\
-    $G/H\simeq \overline{G}/\overline{H}$. Явный вид: $gH\rightarrow \overline{g}\overline{H}$.
+    $HK/K\simeq H/(K\cap H)$. Явный вид этого изоморфизма: $hK\mapsto h(K\cap H)$.\\
+    $G/H\simeq\overline{G}/\overline{H}$. Явный вид: $gH\mapsto\overline{g}\overline{H}$.
 \end{remark}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Действие группы на множестве.}
+\section{Действие группы на множестве}
 \subsection{Свойства и примеры действия группы на множестве}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{remark}[Комментарий от лектора]
-    Когда исторически появлялись группы, они появлялись как группы каких-то отображений/биекций. И зачастую группа является какими то отображением, а если не является, то полезно придумать такое отображение.
+    Когда исторически появлялись группы, они появлялись как группы каких-то отображений/биекций. И зачастую группа является группой каких-то отображений, а если не является, то полезно придумать такое отображение.
 \end{remark}
 \begin{definition}
-    Группа $G$ действует на непустом множестве $\Omega$, если $\forall g\in G, \omega \in \Omega$, если определено отображение $G\times\Omega\rightarrow\Omega$ обладающее следующими свойствами:
+    Группа $G$ действует на непустом множестве $\Omega$, если определено отображение $G\times\Omega\rightarrow\Omega$, $(g,\omega)\mapsto g(\omega)$, обладающее следующими свойствами для любых $g_1,g_2\in G$ и $\omega\in\Omega$:
     \begin{enumerate}
-        \item $g_1(g_2(\omega))=(g_1g_2)(\omega)$
-        \item $e(\omega)=\omega$
+        \item $g_1(g_2(\omega))=(g_1g_2)(\omega)$.
+        \item $e(\omega)=\omega$.
     \end{enumerate}
 \end{definition}
 \begin{definition}
-    Группа $G$ действует на непустом множестве $\Omega$, если есть гомоморфизм $G\rightarrow S(\Omega)$.
+    Группа $G$ действует на непустом множестве $\Omega$, если есть гомоморфизм $G\rightarrow\operatorname{Sym}(\Omega)$.
 \end{definition}
 \begin{proposition}
     Эти определения равносильны.
 \end{proposition}
 \begin{proof}\lvm
-    Сначала поймём $2\Rightarrow 1$: $I : G \rightarrow S(\Omega)$. Тогда просто заметим, что $\forall g \in G I_g \in S(\Omega)$. Ну тогда понятно как определить действие в смысле первого определения: это просто композиция перестановок, которая удовлетворяет условию в силу того, что $I$ - гомоморфизм.\\
-    Теперь поймём $1\Rightarrow 2$: Ну теперь для произвольного $g\in G$ мы можем просто определить $I_g(\omega)=g(\omega)$. Что очевидно гомоморфизм, аналогично предыдущему пункту.
+    Сначала поймём $2\Rightarrow 1$: пусть $I:G\rightarrow\operatorname{Sym}(\Omega)$. Тогда просто заметим, что для любого $g\in G$ имеем $I_g=I(g)\in\operatorname{Sym}(\Omega)$. Ну, тогда понятно, как определить действие в смысле первого определения: положим $g(\omega)=I_g(\omega)$. Аксиомы выполнены в силу того, что $I$ --- гомоморфизм.\\
+    Теперь поймём $1\Rightarrow 2$: ну, теперь для произвольного $g\in G$ мы можем просто определить $I_g(\omega)=g(\omega)$. Это биекция с обратным отображением $I_{g^{-1}}$, а отображение $I:g\mapsto I_g$, очевидно, является гомоморфизмом, аналогично предыдущему пункту.
 \end{proof}
 \begin{deferreddetail}[Действие группы как функтор]{detail:func_to_set}
-    Снова посмотрим на функтор как на категорию $\mathbf BG$. Тогда действие группы на множество это буквально ковариантный функтор $F : \mathbf BG \rightarrow \Set$. Точное действие будет соответсвовать точному (faitfull) функтору.
+    Снова посмотрим на группу как на категорию $\mathbf BG$. Тогда действие группы на множество --- это буквально ковариантный функтор $F:\mathbf BG\rightarrow\Set$, где $F(*)=\Omega$. Точному действию будет соответствовать точный (faithful) функтор.
 \end{deferreddetail}
 \begin{definition}
-    Ядром действия называется ядро соответственного гомоморфизма, тоесть $\{g\in G: \forall \omega\in\Omega\quad g(\omega)=\omega\}$.
+    Ядром действия называется ядро соответствующего гомоморфизма, то есть $\{g\in G:\forall\omega\in\Omega\quad g(\omega)=\omega\}$.
 \end{definition}
 \begin{definition}
     Действие называется эффективным (точным), если его ядро тривиально.
 \end{definition}
 \begin{definition}
-    Действие называется свободным, если $\forall g\in G\setminus{e}\quad g(\omega)\neq\omega$.
+    Действие называется свободным, если $\forall g\in G\setminus\{e\}\quad\forall\omega\in\Omega\quad g(\omega)\neq\omega$.
 \end{definition}
 \begin{example}\lvm
     \begin{enumerate}
         \item $S_n$ действует на множество из $n$ элементов.
-        \item $GL_n(F)$ действует на столбцы длины $n$ по правилу $A(x)=Ax$.
-        \item $D_n$ действует на множество вершин/сторон/диагоналей $n$-угольника/$\ZZ_n$.
-        \item Аналогично Диэдру можно делать производные действия: действовать на $\Omega^n$.
+        \item $\mathrm{GL}_n(\FF)$ действует на столбцы длины $n$ над полем $\FF$ по правилу $A(x)=Ax$.
+        \item $D_n$ действует на множество вершин/сторон $n$-угольника, на множество диагоналей при $n\geq 4$, а также на $\ZZ_n$.
+        \item Аналогично действиям группы диэдра можно строить производные действия: действовать на $\Omega^n$.
     \end{enumerate}
 \end{example}
 \begin{definition}
-    $x,y \in \Omega$ называется эквивалентными относительно действия $G$, если $\exists g\in G : g(x)=y$
+    Элементы $x,y\in\Omega$ называются эквивалентными относительно действия $G$, если $\exists g\in G:g(x)=y$.
 \end{definition}
 \begin{proposition}
     Это действительно отношение эквивалентности.
@@ -765,172 +765,172 @@
     Класс эквивалентности элемента $x$ называется его орбитой и обозначается $\orb(x)$.
 \end{definition}
 \begin{example}
-    Группа $\mathcal O_n$ действует на $\mathbb R^n$. Орбита этого действия - $n-1$-мерная сфера.
+    Группа $\mathcal O_n$ действует на $\mathbb R^n$. Орбита ненулевого вектора при этом действии --- $(n-1)$-мерная сфера, а орбита нуля состоит из одной точки.
 \end{example}
 \begin{definition}
-    Для элемента $\omega\in\Omega$ его стабилизатор (стационарная подгруппа) $\stab(\omega) =\{g\in G: g(\omega)=\omega\}$
+    Стабилизатором (стационарной подгруппой) элемента $\omega\in\Omega$ называется множество $\stab(\omega)=\{g\in G:g(\omega)=\omega\}$.
 \end{definition}
 \begin{proposition}
     Это действительно подгруппа.
 \end{proposition}
 \begin{proof}
-    $e\in\stab(\omega) \Rightarrow \stab(\omega)$ - непусто. Осталось проверить замкнутость, а она очевидна. 
+    $e\in\stab(\omega)\Rightarrow\stab(\omega)\ne\varnothing$. Осталось проверить замкнутость относительно умножения и взятия обратных, а она очевидна.
 \end{proof}
-\begin{deferreddetail}[Орбита как образ естественного преобразоания]{detail:orb}
-    Ну пусть $F$ - функтор действия, тогда по йонеде каждому $\omega\in\Omega$ соответсвует естественное преобразование:
+\begin{deferreddetail}[Орбита как образ естественного преобразования]{detail:orb}
+    Ну, пусть $F$ --- функтор действия. Тогда по лемме Йонеды каждому $\omega\in\Omega$ соответствует естественное преобразование:
     \begin{center}
-        $\eta_\omega: \hom_{\mathbf BG}(*,-) \Rightarrow F$
+        $\eta_\omega:\hom_{\mathbf BG}(*,-)\Rightarrow F$.
     \end{center}
-    А его естественная компонента:
+    А его естественная компонента имеет вид:
     \begin{center}
-        $\eta_\omega(g)=g(\omega)$
+        $(\eta_\omega)_*(g)=g(\omega)$.
     \end{center}
-    тогда орбита это просто $\orb(x)=\im \eta_x$. Тоесть это минимальный подфунктор, содержащий $x$, а множество всех орбит это просто копредел этого функтора.
+    Тогда орбита --- это просто $\orb(x)=\im((\eta_x)_*)$. То есть это значение минимального подфунктора, содержащего $x$, а множество всех орбит --- это просто копредел функтора $F$.
 \end{deferreddetail}
 \begin{proposition}
-    Пусть $x,y\in \Omega$, лежат в одной орбите, т.е. $\exists g_0 \in G: g_0(x)=y$. Тогда
+    Пусть $x,y\in\Omega$ лежат в одной орбите, то есть $\exists g_0\in G:g_0(x)=y$. Тогда
     \begin{center}
         $\{g\in G:g(x)=y\}=g_0\stab(x)=\stab(y)g_0$.
     \end{center}
 \end{proposition}
 \begin{proof}
-    Пусть $g\in G$ тогда $g(x)=y \Leftrightarrow g(x)=g_0(x) \Leftrightarrow g_0^{-1}g(x) = x \Leftrightarrow g_0^{-1}g\in\stab(x) \Leftrightarrow g\in g_0\stab(x)$. Вторая часть аналогична.
+    Пусть $g\in G$. Тогда $g(x)=y\Leftrightarrow g(x)=g_0(x)\Leftrightarrow g_0^{-1}g(x)=x\Leftrightarrow g_0^{-1}g\in\stab(x)\Leftrightarrow g\in g_0\stab(x)$. Вторая часть аналогична.
 \end{proof}
 \begin{corollary}
-    Если $g_0(x)=y$, то $\stab(x)=g_0^{-1}\stab(y)g_0$. Тоесть если элементы лежат в одной орбите, то их стабилизаторы сопряжены. Обратное неверно.
+    Если $g_0(x)=y$, то $\stab(x)=g_0^{-1}\stab(y)g_0$. То есть стабилизаторы элементов одной орбиты сопряжены. Обратное неверно.
 \end{corollary}
 \begin{corollary}
-    $|G(x)|=|G:\stab(x)|$
+    $|\orb(x)|=|G:\stab(x)|$.
 \end{corollary}
 \begin{proof}
-    Есть просто явная биекция: каждому элементу $y\in G(x)$ соотвествует $g_0\stab(X)$.
+    Есть просто явная биекция: каждому элементу $y=g_0(x)\in\orb(x)$ соответствует $g_0\stab(x)$.
 \end{proof}
 \begin{theorem}[Формула орбит]\label{thm:orb_formula}
-    Пусть $G$ действует на конечное $\Omega$, тогда $\Omega = \Omega_1 \sqcup ... \sqcup \Omega_n$ - разбиение на орбиты. Выберем представитей $x_i \in \Omega_i$, тогда
+    Пусть $G$ действует на конечном множестве $\Omega$. Тогда $\Omega=\Omega_1\sqcup\ldots\sqcup\Omega_n$ --- разбиение на орбиты. Выберем представителей $x_i\in\Omega_i$. Тогда
     \begin{center}
-        $|\Omega|=\sum_{i=1}^n|G:\stab(x_i)|$
+        $|\Omega|=\sum_{i=1}^n|G:\stab(x_i)|$.
     \end{center}
 \end{theorem}
 \begin{example}\lvm
     \begin{enumerate}
-        \item Говорят что $G$ действует на себя левыми сдвигами, если $\Omega=G$, $g(\omega)=g\omega$. Это действие точно и свободно. Более того это действие задаёт мономорфизм $G\rightarrow S(g)$, что ещё раз доказывает теорему Кэли.
-        \item Если в $G$ есть подгруппа $H$ то $G$ действует левыми сдвигами на $G/H$, но $g\in\stab(aH)\Leftrightarrow g\in aHa^{-1}$, а значит его ядро это пересечение по всем левым смежным классам всех стабилизаторов, которое не всегда тривиально (это наибольная нормальная подгруппа в $G$ лежащая в $H$).
-        \item Действия правыми сдвигами почти аналогично, но по правилу $g(\omega) = \omega g^{-1}$.
-        \item $G$ действует на себя сопряжениями $g(\omega)=\omega^{g^{-1}}=g\omega g^{-1}$. Орбита этого действия это класс сопряженности, а его стабилизатор - это централизатор $\omega$ $C_g(\omega) = \{g\in G : g\omega=\omega g\}$. Ядро этого действия - пересечение всех стабилизаторов, т.е. множество элементов коммутирующих со всеми. Оно называется центром. Это действие задаёт гомоморфизм $I : G \rightarrow G$, причем $I_g$ - автоморфизм, и все автоморфизмы задают группу $\Aut(G)$. $\im I$ - называется группой внутренних автоморфизмов.
+        \item Говорят, что $G$ действует на себя левыми сдвигами, если $\Omega=G$, $g(\omega)=g\omega$. Это действие точно и свободно. Более того, это действие задаёт мономорфизм $G\rightarrow\operatorname{Sym}(G)$, что ещё раз доказывает теорему Кэли.
+        \item Если в $G$ есть подгруппа $H$, то $G$ действует левыми сдвигами на $G/H$, причём $g\in\stab(aH)\Leftrightarrow g\in aHa^{-1}$, а значит, его ядро --- это пересечение стабилизаторов всех левых смежных классов, которое не всегда тривиально (это наибольшая нормальная подгруппа в $G$, лежащая в $H$).
+        \item Действие правыми сдвигами определяется почти аналогично, но по правилу $g(\omega)=\omega g^{-1}$.
+        \item $G$ действует на себя сопряжениями: $g(\omega)=\omega^{g^{-1}}=g\omega g^{-1}$. Орбита элемента $\omega$ при этом действии --- класс сопряжённости, а его стабилизатор --- централизатор $\omega$: $C_G(\omega)=\{g\in G:g\omega=\omega g\}$. Ядро этого действия --- пересечение всех стабилизаторов, то есть множество элементов, коммутирующих со всеми элементами группы. Оно называется центром. Это действие задаёт гомоморфизм $I:G\rightarrow\Aut(G)$, причём $I_g$ --- автоморфизм, а все автоморфизмы образуют группу $\Aut(G)$. $\im I$ называется группой внутренних автоморфизмов.
     \end{enumerate}
 \end{example}
 \begin{deferreddetail}[Действие левыми сдвигами как вложение Йонеды]{detail:left_shift}
-    На самом деле действие из первого примера это буквально композиция вложения йонеды и забывающего функтора!!! 
-    Дейстиветльно, пусть $Y: \mathbf BG \rightarrow [\mathbf BG^{op}, \Set]$ - вложение Йонеды. Нашему объекту соответсвует представимый функтор $h_*=\hom_{\mathbf BG}(-,*)$. В частности $h_*(*)=G$, а для морфизма $g$ $Y(g)_*: G\rightarrow G$, $h\rightarrow gh$, но это и есть левый сдвиг.\\
-    Также аналогично можно заметить, что действие правыми сдвигами это будет контравариантное вложение и можно проводить двойственные рассуждения.
+    На самом деле действие из первого примера --- это буквально композиция вложения Йонеды и функтора вычисления в единственном объекте!
+    Действительно, пусть $Y:\mathbf BG\rightarrow[\mathbf BG^{op},\Set]$ --- вложение Йонеды. Нашему объекту соответствует представимый функтор $h_*=\hom_{\mathbf BG}(-,*)$. В частности, $h_*(*)=G$, а для морфизма $g$ имеем $Y(g)_*:G\rightarrow G$, $h\mapsto gh$, но это и есть левый сдвиг.\\
+    Аналогично можно заметить, что правые сдвиги $h\mapsto hg$ получаются из двойственного (контравариантного) вложения Йонеды, а левое действие правыми сдвигами $h\mapsto hg^{-1}$ --- после перехода к обратному элементу.
 \end{deferreddetail}
 \begin{definition}
-    Централизатор $\omega$ $\omega$ $C_g(\omega) = \{g\in G : g\omega=\omega g\}$ - стабилизатор $\omega$ при действии сопряжениями.
+    Централизатором элемента $\omega$ называется $C_G(\omega)=\{g\in G:g\omega=\omega g\}$ --- стабилизатор $\omega$ при действии сопряжениями.
 \end{definition}
 \begin{definition}
-    Центром группы называется множество $Z(G)=\{x\in G: \forall g\in G \quad xg=gx\}$
+    Центром группы называется множество $Z(G)=\{x\in G:\forall g\in G\quad xg=gx\}$.
 \end{definition}
 \begin{definition}
-    Группа автоморфизмов, порождаемых сопряжениями называется группой внутненних автоморфизмов $\Inn(G)$.
+    Группа автоморфизмов, порождённых сопряжениями, называется группой внутренних автоморфизмов $\Inn(G)$.
 \end{definition}
 \begin{proposition}
-    $\Inn(G)=G/Z(G)$.
+    $\Inn(G)\cong G/Z(G)$.
 \end{proposition}
 \begin{proof}
-    Ну действительно $\Inn(G)=\im I = G/\ker I$, что дает нам необходимое.
+    Ну, действительно, $\Inn(G)=\im I\cong G/\ker I=G/Z(G)$, что даёт нам необходимое.
 \end{proof}
 \begin{remark}
     В абелевой группе группа всех внутренних автоморфизмов тривиальна.
 \end{remark}
 \begin{proposition}
-    $\Inn G \normeq G$.
+    $\Inn(G)\normeq\Aut(G)$.
 \end{proposition}
 \begin{proposition}
-    Пусть $G$ - конечная группа, тогда $|g^G| \mid \frac{|G|}{|g|}$.
+    Пусть $G$ --- конечная группа, $g\in G$. Тогда $|g^G|\mid\frac{|G|}{\operatorname{ord}g}$.
 \end{proposition}
 \begin{proof}
-    $G$ действует на себя сопряжениями тогда $g^G = |\orb(G)$, но стабилизатор $\stab(g)=C_G(g)$, но $C_G(g)\ge <g>$, значит $|g^G|=|G:C_G(g)|=\frac{|G|}{C_G(g)}\mid \frac{|G|}{|g|}$.
+    $G$ действует на себя сопряжениями. Тогда $g^G=\orb(g)$, а стабилизатор $\stab(g)=C_G(g)$. Но $C_G(g)\ge\langle g\rangle$, значит, $|g^G|=|G:C_G(g)|=\frac{|G|}{|C_G(g)|}\mid\frac{|G|}{\operatorname{ord}g}$.
 \end{proof}
-Также можно сказать, что группа действует на свои подгруппы сопряжениями. Обрита подгруппы - все подгруппы сопряженные с $H$.
+Также можно сказать, что группа действует на свои подгруппы сопряжениями. Орбита подгруппы $H$ --- все подгруппы, сопряжённые с $H$.
 \begin{definition}
-    Нормализатором подгруппы $H$ - стабилизатор этой подгруппы при действии исходной группы на свои подгруппы сопряжениями.
+    Нормализатором подгруппы $H$ называется стабилизатор этой подгруппы при действии исходной группы на свои подгруппы сопряжениями.
 \end{definition}
 \begin{proposition}
-    Нормализатор подгруппы - наибольная подгруппа содержащая заданную как нормальную.
+    Нормализатор подгруппы --- наибольшая подгруппа, содержащая заданную как нормальную.
 \end{proposition}
 \begin{proposition}
-    Пусть $G$ - конечная группа, $H\le G$, тогда $|H^G| \mid \frac{|G|}{|H|}$.
+    Пусть $G$ --- конечная группа, $H\le G$. Тогда $|H^G|\mid\frac{|G|}{|H|}$.
 \end{proposition}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{p-группы}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{definition}
-    Пусть $p$ - простое число, тогда группа называется $p$-группой, если $|G|=p^k, k\in \NN$.
+    Пусть $p$ --- простое число. Тогда группа $G$ называется $p$-группой, если $|G|=p^k$, где $k\in\ZZ_{\geq 0}$.
 \end{definition}
 \begin{remark}
-    Заметим, что порядок любого элемента в $p$-группе - степень $p$, и иногда это берут за определение. Равносильность для конечных групп будет показана позднее.
+    Заметим, что порядок любого элемента в $p$-группе --- степень $p$, и иногда это берут за определение. Равносильность для конечных групп будет показана позднее.
 \end{remark}
 \begin{proposition}
     Все группы порядка $p$ изоморфны $\ZZ_p$.
 \end{proposition}
 \begin{theorem}
-    Пусть $G$ - $p$-группа, тогда $Z(G)$ нетривиален.
+    Пусть $G$ --- нетривиальная $p$-группа. Тогда $Z(G)$ нетривиален.
 \end{theorem}
 \begin{proof}
-    Рассмотрим действие $G$ на себе сопряжениями. Разобъём $G$ на орбиты $G=g_1^G\sqcup g_2^G \sqcup ... \sqcup g_l^G$. Тогда по формуле орбит $|G|=\sum|g_i^G|=\sum|G:C_G(g_i)|$. Заметим, что индекс любого централизатора - степень $p$. Пусть $|G:C_i|=p^{\alpha_i}$, при этом $\alpha_i=0 \Leftrightarrow g_i\in Z(G)$. Тогда $|G|=|Z(G)|+\sum|G:C_G(g_i)|$. Но тогда заметим, что слева число делится на $p$, и все слагаемые делятся на $p$, а значит порядок центра тоже должен, а значит центр нетривиален.
+    Рассмотрим действие $G$ на себе сопряжениями. Разобьём $G$ на орбиты: $G=g_1^G\sqcup g_2^G\sqcup\ldots\sqcup g_l^G$. Тогда по формуле орбит $|G|=\sum_i|g_i^G|=\sum_i|G:C_G(g_i)|$. Заметим, что индекс любого централизатора --- степень $p$. Пусть $|G:C_G(g_i)|=p^{\alpha_i}$, при этом $\alpha_i=0\Leftrightarrow g_i\in Z(G)$. Тогда $|G|=|Z(G)|+\sum_{g_i\notin Z(G)}|G:C_G(g_i)|$. Но тогда заметим, что число слева делится на $p$, и все слагаемые в сумме делятся на $p$, а значит, порядок центра тоже должен делиться на $p$. Значит, центр нетривиален.
 \end{proof}
 \begin{theorem}
-    Пусть $G$ - неабелева, тогда $G/Z(G)$ - не циклическая.
+    Пусть $G$ --- неабелева группа. Тогда $G/Z(G)$ не является циклической.
 \end{theorem}
 \begin{proof}
-    Предположим противное. $G/Z=<aZ>$, но тогда $G/Z=\{a^iZ, i\in\ZZ\}$. Но тогда $xy=a^iz_1a^jz_2=a^{i+j}z_1z_2=a^jz_2a^iz_1=yx$ - противоречие с неабелевостью.
+    Предположим противное. Пусть $Z=Z(G)$ и $G/Z=\langle aZ\rangle$. Тогда $G/Z=\{a^iZ:i\in\ZZ\}$. Но тогда для произвольных $x,y\in G$ имеем $x=a^iz_1$, $y=a^jz_2$, где $z_1,z_2\in Z$. Значит, $xy=a^iz_1a^jz_2=a^{i+j}z_1z_2=a^jz_2a^iz_1=yx$ --- противоречие с неабелевостью.
 \end{proof}
 \begin{corollary}
     Группа порядка $p^2$ абелева.
 \end{corollary}
 \begin{proof}
-    Ну центр нетривиален, значит $|Z|=p$ или $|Z|=p^2$, но если центр порядка $p$, то её фактор циклический, а значит центр порядка $p^2$ и группа абелева.
+    Ну, центр нетривиален, значит, $|Z(G)|=p$ или $|Z(G)|=p^2$. Если центр порядка $p$, то факторгруппа $G/Z(G)$ циклическая, а значит, $G$ абелева. В случае $|Z(G)|=p^2$ группа $G$ также абелева.
 \end{proof}
 \begin{remark}
-    Существуют неабелевы группы порядка $p^3$, например $G=UT_3(\ZZ_p)$.
+    Существуют неабелевы группы порядка $p^3$, например $G=\mathrm{UT}_3(\ZZ_p)$.
 \end{remark}
 \subsection{Формула Бёрнсайда}
 \begin{definition}
-    Действие группы $G$ на мнодестве $\Omega$ называется транзитивным, если вся $\Omega$ лежит в одной орбите.
+    Действие группы $G$ на множестве $\Omega$ называется транзитивным, если всё множество $\Omega$ лежит в одной орбите.
 \end{definition}
-\begin{lemma}[Лемма Бернсайда]\label{thm:Bernsaid_Lemma}
-    Пусть $G$ действует на $\Omega$ транзитивно. Для $g\in G$ обозначим $N(g)=|\{x\in\Omega: g(x)=x\}|$. Тогда $\sum_{g\in G} N(g) =|G|$.
+\begin{lemma}[Лемма Бёрнсайда]\label{thm:Bernsaid_Lemma}
+    Пусть конечная группа $G$ действует на конечном множестве $\Omega$ транзитивно. Для $g\in G$ обозначим $N(g)=|\{x\in\Omega:g(x)=x\}|$. Тогда $\sum_{g\in G}N(g)=|G|$.
 \end{lemma}
 \begin{proof}
-    Ну заметим, что $N(g)= |\{x\in \Omega : g\in \stab(x)\}|$, и обозначим $G_x=\stab(x)$. Тогда $|\Omega|=\frac{|G|}{|G_x|}$ по формуле~\ref{thm:orb_formula}.\\
-    Рассмотрим $A=\{(g,x)\in G\times \Omega: g(x)=x\}$. С одной стороны $|A|=\sum_{g\in G} N(g)$, с другой стороны $|A|=\sum_{x\in \Omega}|G_x|=\sum_{x\in\Omega}\frac{|G|}{|\Omega}=|G|$.
+    Ну, заметим, что $N(g)=|\{x\in\Omega:g\in\stab(x)\}|$, и обозначим $G_x=\stab(x)$. Тогда $|\Omega|=\frac{|G|}{|G_x|}$ по формуле~\ref{thm:orb_formula}.\\
+    Рассмотрим $A=\{(g,x)\in G\times\Omega:g(x)=x\}$. С одной стороны, $|A|=\sum_{g\in G}N(g)$, с другой стороны, $|A|=\sum_{x\in\Omega}|G_x|=\sum_{x\in\Omega}\frac{|G|}{|\Omega|}=|G|$.
 \end{proof}
 \begin{definition}
-    Если $G$ действует на $\Omega$, то $\Omega/G$ - мн-во всех орбит.
+    Если $G$ действует на $\Omega$, то $\Omega/G$ --- множество всех орбит.
 \end{definition}
-\begin{theorem}[Формула Бернсайда]\label{thm:bernsaid}
-    Пусть конечная группа $G$ действует на конечное мн-во $\Omega$, тогда
+\begin{theorem}[Формула Бёрнсайда]\label{thm:bernsaid}
+    Пусть конечная группа $G$ действует на конечном множестве $\Omega$. Тогда
     \begin{center}
         $|\Omega/G|=\frac1{|G|}\sum_{g\in G}N(g)$.
     \end{center}
 \end{theorem}
 \begin{proof}
-    Пусть $\Omega/G={\Omega_1,...\Omega_k}$. Значит $G$ действует на все $\Omega_i$ транзитивно. Пусть $N_i(g)=|\{x\in|Omega_i:g(x)=x\}$. Тогда $N(g)=\sum_{i=1}^{k}N_i(g)$. А значит $\sum_{g\in G} N(g) =\sum_{g\in G}\sum_{i=1}^k N_i(g) = \sum_{i=1}^k\sum_{g\in G} N_i(g)=\sum_{i=1}^k|G|=k|G|$. Что сразу влечет исходную формулу.
+    Пусть $\Omega/G=\{\Omega_1,\ldots,\Omega_k\}$. Значит, $G$ действует на все $\Omega_i$ транзитивно. Пусть $N_i(g)=|\{x\in\Omega_i:g(x)=x\}|$. Тогда $N(g)=\sum_{i=1}^k N_i(g)$. А значит, $\sum_{g\in G}N(g)=\sum_{g\in G}\sum_{i=1}^k N_i(g)=\sum_{i=1}^k\sum_{g\in G}N_i(g)=\sum_{i=1}^k|G|=k|G|$, что сразу влечёт исходную формулу.
 \end{proof}
 \begin{example}\lvm
-    Рассмотрим ожерелье из $p$ - простого числа бусинок $k$ цветов. Ожирелья, отличающиеся поворотом считаем одинаковыми. Сколько различных ожерелий?\\
-    Рассмотрим множество $\Omega$ как ожерелья без учета различия поворотов. $|\Omega| = p^k$. Подействуем теперь группой поворотов ($G=\ZZ_p$). Но тогда наша задача сводится к нахождению $|\Omega/G|$. Найдем $N(g)$ для всех $g$. Ну $N(0)=k^p$, а для $i\neq 0$ $N(i)=k$ из простоты $p$. Тогда по формуле~\ref{thm:bernsaid} $\Omega/G|=\frac{k^p+(p-1)^k}p=\frac{k^2-k}p+k$.
+    Рассмотрим ожерелье из $p$ бусинок ($p$ --- простое число), каждую из которых можно окрасить в один из $k$ цветов. Ожерелья, отличающиеся поворотом, считаем одинаковыми. Сколько различных ожерелий?\\
+    Рассмотрим множество $\Omega$ всех раскрасок $p$ занумерованных бусинок в $k$ цветов. Тогда $|\Omega|=k^p$. Подействуем теперь группой поворотов ($G=\ZZ_p$). Но тогда наша задача сводится к нахождению $|\Omega/G|$. Найдём $N(g)$ для всех $g$. Ну, $N(0)=k^p$, а для $i\neq 0$ имеем $N(i)=k$ из простоты $p$. Тогда по формуле~\ref{thm:bernsaid} $|\Omega/G|=\frac{k^p+(p-1)k}{p}=\frac{k^p-k}{p}+k$.
 \end{example}
 \begin{remark}
-    В частности мы только что доказали малую теорему ферма.
+    В частности, мы только что доказали малую теорему Ферма.
 \end{remark}
 \begin{example}
-    А если ожерелье можно ещё и переворачивать? Тогда действовать будет группа $D_p$.
+    А если ожерелье можно ещё и переворачивать? Тогда для $p\geq 3$ действовать будет группа $D_p$.
 \end{example}
-Если $G$ действует на $\Omega$, то оно также действует на $\Omega^{[2]}=\{(x,y)\in \Omega^2: x\neq y\}$.
+Если группа $G$ действует на $\Omega$, то она также действует на $\Omega^{[2]}=\{(x,y)\in\Omega^2:x\neq y\}$.
 \begin{definition}
-    Действие $G$ на $\Omega$ называется 2-транзитивным, если $G$ действует на $\Omega^{[2]}$ транзитивно.
+    Действие $G$ на $\Omega$ ($|\Omega|\geq 2$) называется 2-транзитивным, если $G$ действует на $\Omega^{[2]}$ транзитивно.
 \end{definition}
 \begin{proposition}
-    Если действие $G$ на $\Omega$ 2-транзитивно, то $\sum_{g\in G} N^2(g)=2|G|$.
+    Если действие конечной группы $G$ на конечном множестве $\Omega$ 2-транзитивно, то $\sum_{g\in G}N^2(g)=2|G|$.
 \end{proposition}

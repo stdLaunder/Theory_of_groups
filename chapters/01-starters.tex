@@ -714,3 +714,133 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{remark}[Комментарий от лектора]
+    Когда исторически появлялись группы, они появлялись как группы каких-то отображений/биекций. И зачастую группа является какими то отображением, а если не является, то полезно придумать такое отображение.
+\end{remark}
+\begin{definition}
+    Группа $G$ действует на непустом множестве $\Omega$, если $\forall g\in G, \omega \in \Omega$, если определено отображение $G\times\Omega\rightarrow\Omega$ обладающее следующими свойствами:
+    \begin{enumerate}
+        \item $g_1(g_2(\omega))=(g_1g_2)(\omega)$
+        \item $e(\omega)=\omega$
+    \end{enumerate}
+\end{definition}
+\begin{definition}
+    Группа $G$ действует на непустом множестве $\Omega$, если есть гомоморфизм $G\rightarrow S(\Omega)$.
+\end{definition}
+\begin{proposition}
+    Эти определения равносильны.
+\end{proposition}
+\begin{proof}\lvm
+    Сначала поймём $2\Rightarrow 1$: $I : G \rightarrow S(\Omega)$. Тогда просто заметим, что $\forall g \in G I_g \in S(\Omega)$. Ну тогда понятно как определить действие в смысле первого определения: это просто композиция перестановок, которая удовлетворяет условию в силу того, что $I$ - гомоморфизм.\\
+    Теперь поймём $1\Rightarrow 2$: Ну теперь для произвольного $g\in G$ мы можем просто определить $I_g(\omega)=g(\omega)$. Что очевидно гомоморфизм, аналогично предыдущему пункту.
+\end{proof}
+\begin{deferreddetail}[Действие группы как функтор]{detail:func_to_set}
+    Снова посмотрим на функтор как на категорию $\mathbf BG$. Тогда действие группы на множество это буквально ковариантный функтор $F : \mathbf BG \rightarrow \Set$. Точное действие будет соответсвовать точному (faitfull) функтору.
+\end{deferreddetail}
+\begin{definition}
+    Ядром действия называется ядро соответственного гомоморфизма, тоесть $\{g\in G: \forall \omega\in\Omega\quad g(\omega)=\omega\}$.
+\end{definition}
+\begin{definition}
+    Действие называется эффективным (точным), если его ядро тривиально.
+\end{definition}
+\begin{definition}
+    Действие называется свободным, если $\forall g\in G\setminus{e}\quad g(\omega)\neq\omega$.
+\end{definition}
+\begin{example}\lvm
+    \begin{enumerate}
+        \item $S_n$ действует на множество из $n$ элементов.
+        \item $GL_n(F)$ действует на столбцы длины $n$ по правилу $A(x)=Ax$.
+        \item $D_n$ действует на множество вершин/сторон/диагоналей $n$-угольника/$\ZZ_n$.
+        \item Аналогично Диэдру можно делать производные действия: действовать на $\Omega^n$.
+    \end{enumerate}
+\end{example}
+\begin{definition}
+    $x,y \in \Omega$ называется эквивалентными относительно действия $G$, если $\exists g\in G : g(x)=y$
+\end{definition}
+\begin{proposition}
+    Это действительно отношение эквивалентности.
+\end{proposition}
+\begin{definition}
+    Класс эквивалентности элемента $x$ называется его орбитой и обозначается $\orb(x)$.
+\end{definition}
+\begin{example}
+    Группа $\mathcal O_n$ действует на $\mathbb R^n$. Орбита этого действия - $n-1$-мерная сфера.
+\end{example}
+\begin{definition}
+    Для элемента $\omega\in\Omega$ его стабилизатор (стационарная подгруппа) $\stab(\omega) =\{g\in G: g(\omega)=\omega\}$
+\end{definition}
+\begin{proposition}
+    Это действительно подгруппа.
+\end{proposition}
+\begin{proof}
+    $e\in\stab(\omega) \Rightarrow \stab(\omega)$ - непусто. Осталось проверить замкнутость, а она очевидна. 
+\end{proof}
+\begin{deferreddetail}[Орбита как образ естественного преобразоания]{detail:orb}
+    Ну пусть $F$ - функтор действия, тогда по йонеде каждому $\omega\in\Omega$ соответсвует естественное преобразование:
+    \begin{center}
+        $\eta_\omega: \hom_{\mathbf BG}(*,-) \Rightarrow F$
+    \end{center}
+    А его естественная компонента:
+    \begin{center}
+        $\eta_\omega(g)=g(\omega)$
+    \end{center}
+    тогда орбита это просто $\orb(x)=\im \eta_x$. Тоесть это минимальный подфунктор, содержащий $x$, а множество всех орбит это просто копредел этого функтора.
+\end{deferreddetail}
+\begin{proposition}
+    Пусть $x,y\in \Omega$, лежат в одной орбите, т.е. $\exists g_0 \in G: g_0(x)=y$. Тогда
+    \begin{center}
+        $\{g\in G:g(x)=y\}=g_0\stab(x)=\stab(y)g_0$.
+    \end{center}
+\end{proposition}
+\begin{proof}
+    Пусть $g\in G$ тогда $g(x)=y \Leftrightarrow g(x)=g_0(x) \Leftrightarrow g_0^{-1}g(x) = x \Leftrightarrow g_0^{-1}g\in\stab(x) \Leftrightarrow g\in g_0\stab(x)$. Вторая часть аналогична.
+\end{proof}
+\begin{corollary}
+    Если $g_0(x)=y$, то $\stab(x)=g_0^{-1}\stab(y)g_0$. Тоесть если элементы лежат в одной орбите, то их стабилизаторы сопряжены. Обратное неверно.
+\end{corollary}
+\begin{corollary}
+    $|G(x)|=|G:\stab(x)|$
+\end{corollary}
+\begin{proof}
+    Есть просто явная биекция: каждому элементу $y\in G(x)$ соотвествует $g_0\stab(X)$.
+\end{proof}
+\begin{theorem}[Формула орбит]
+    Пусть $G$ действует на конечное $\Omega$, тогда $\Omega = \Omega_1 \sqcup ... \sqcup \Omega_n$ - разбиение на орбиты. Выберем представитей $x_i \in \Omega_i$, тогда
+    \begin{center}
+        $|\Omega|=\sum_{i=1}^n|G:\stab(x_i)|$
+    \end{center}
+\end{theorem}
+\begin{example}\lvm
+    \begin{enumerate}
+        \item Говорят что $G$ действует на себя левыми сдвигами, если $\Omega=G$, $g(\omega)=g\omega$. Это действие точно и свободно. Более того это действие задаёт мономорфизм $G\rightarrow S(g)$, что ещё раз доказывает теорему Кэли.
+        \item Если в $G$ есть подгруппа $H$ то $G$ действует левыми сдвигами на $G/H$, но $g\in\stab(aH)\Leftrightarrow g\in aHa^{-1}$, а значит его ядро это пересечение по всем левым смежным классам всех стабилизаторов, которое не всегда тривиально (это наибольная нормальная подгруппа в $G$ лежащая в $H$).
+        \item Действия правыми сдвигами почти аналогично, но по правилу $g(\omega) = \omega g^{-1}$.
+        \item $G$ действует на себя сопряжениями $g(\omega)=\omega^{g^{-1}}=g\omega g^{-1}$. Орбита этого действия это класс сопряженности, а его стабилизатор - это централизатор $\omega$ $C_g(\omega) = \{g\in G : g\omega=\omega g\}$. Ядро этого действия - пересечение всех стабилизаторов, т.е. множество элементов коммутирующих со всеми. Оно называется центром. Это действие задаёт гомоморфизм $I : G \rightarrow G$, причем $I_g$ - автоморфизм, и все автоморфизмы задают группу $\Aut(G)$. $\im I$ - называется группой внутренних автоморфизмов.
+    \end{enumerate}
+\end{example}
+\begin{deferreddetail}[Действие левыми сдвигами как вложение Йонеды]{detail:left_shift}
+    На самом деле действие из первого примера это буквально композиция вложения йонеды и забывающего функтора!!! 
+    Дейстиветльно, пусть $Y: \mathbf BG \rightarrow [\mathbf BG^{op}, \Set]$ - вложение Йонеды. Нашему объекту соответсвует представимый функтор $h_*=\hom_{\mathbf BG}(-,*)$. В частности $h_*(*)=G$, а для морфизма $g$ $Y(g)_*: G\rightarrow G$, $h\rightarrow gh$, но это и есть левый сдвиг.\\
+    Также аналогично можно заметить, что действие правыми сдвигами это будет контравариантное вложение и можно проводить двойственные рассуждения.
+\end{deferreddetail}
+\begin{definition}
+    Централизатор $\omega$ $\omega$ $C_g(\omega) = \{g\in G : g\omega=\omega g\}$ - стабилизатор $\omega$ при действии сопряжениями.
+\end{definition}
+\begin{definition}
+    Центром группы называется множество $Z(G)=\{x\in G: \forall g\in G \quad xg=gx\}$
+\end{definition}
+\begin{definition}
+    Группа автоморфизмов, порождаемых сопряжениями называется группой внутненних автоморфизмов $\Inn(G)$.
+\end{definition}
+\begin{proposition}
+    $\Inn(G)=G/Z(G)$.
+\end{proposition}
+\begin{proof}
+    Ну действительно $\Inn(G)=\im I = G/\ker I$, что дает нам необходимое.
+\end{proof}
+\begin{remark}
+    В абелевой группе группа всех внутренних автоморфизмов тривиальна.
+\end{remark}
+\begin{proposition}
+    $\Inn G \normeq G$.
+\end{proposition}

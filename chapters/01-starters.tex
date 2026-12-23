@@ -787,6 +787,14 @@
     \end{center}
     Тогда орбита --- это просто $\orb(x)=\im((\eta_x)_*)$. То есть это значение минимального подфунктора, содержащего $x$, а множество всех орбит --- это просто копредел функтора $F$.
 \end{deferreddetail}
+\begin{deferreddetail}[Про группоид действия]{detail:stab}
+    Пусть есть действие заданное функтором $F:\mathbf BG \rightarrow \Set$. Рассмотрим категорию $\int F$. Которая имеет такой вид:
+    \begin{enumerate}
+        \item объекты - элементы $\Omega$;
+        \item морфизмы $x\rightarrow y$ - элементы $g\in G : gx=y$
+    \end{enumerate}
+    Тогда орбиты это просто компоненты связности этого групоида, а стабилизатор элемента $\stab(x)=\Aut_{\int F}(x)$.
+\end{deferreddetail}
 \begin{proposition}
     Пусть $x,y\in\Omega$ лежат в одной орбите, то есть $\exists g_0\in G:g_0(x)=y$. Тогда
     \begin{center}
@@ -830,6 +838,12 @@
 \begin{definition}
     Центром группы называется множество $Z(G)=\{x\in G:\forall g\in G\quad xg=gx\}$.
 \end{definition}
+\begin{deferreddetail}[Категорный смысл центра]{detail:center}
+    Здесь я хочу оставить всего одну очень красивую формулу:
+    \begin{center}
+        $Z(G)\simeq Aut(\id_{\mathbb BG})$
+    \end{center}
+\end{deferreddetail}
 \begin{definition}
     Группа автоморфизмов, порождённых сопряжениями, называется группой внутренних автоморфизмов $\Inn(G)$.
 \end{definition}

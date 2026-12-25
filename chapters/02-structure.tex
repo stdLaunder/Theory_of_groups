@@ -179,9 +179,342 @@
 \begin{definition}
     Положим $G^{(0)}=G$ и $G^{(n)}=[G^{(n-1)},G]$ при $n\ge 1$. Это члены нижнего центрального ряда в нумерации с нуля.
 \end{definition}
-\begin{proposition}
+\begin{proposition}\label{lem:gogo_kom}
     Пусть $\varphi:G\rightarrow H$ --- гомоморфизм. Тогда $\varphi(G')\le H'$. Более того, если $\varphi$ --- эпиморфизм, то $\varphi(G')=H'$.
 \end{proposition}
 \begin{proof}
     Для любых $x,y\in G$ имеем $\varphi([x,y])=[\varphi(x),\varphi(y)]\in H'$. Следовательно, $\varphi(G')\le H'$. Если же $\varphi$ --- эпиморфизм, то для любых $z,t\in H$ существуют $x,y\in G$ такие, что $\varphi(x)=z$ и $\varphi(y)=t$. Тогда $[z,t]=\varphi([x,y])\in\varphi(G')$, а значит, $H'\le\varphi(G')$.
 \end{proof}
+\begin{corollary}
+    Если $K\normeq G$, то $K' \normeq G$. 
+\end{corollary}
+\begin{proof}
+    $\forall g \in G$, если $\varphi_g(x)=x^g$, то $\varphi_g(K)=K$ сузим $\varphi$ на $K$. Тогда $\varphi_g(K')=K'$ из~\ref{lem:gogo_kom}.
+\end{proof}
+\begin{proposition}
+    $H,K\normeq G \rightarrow [H,K]\normeq G$.
+\end{proposition}
+\begin{corollary}
+    $G^{(n)}\normeq G$
+\end{corollary}
+\begin{proof}
+    Индукция по $n$. Шаг - предыдущее следствие.
+\end{proof}
+\begin{corollary}
+    $G/G'$ - абелева.
+\end{corollary}
+\begin{proof}
+    $\pi : G \rightarrow G/G'$. $\pi(G')=(G/G')'$, так как это эпиморфизм, но тогда $(G/G')'=\{e\}$.
+\end{proof}
+\begin{theorem}\lvm
+    \begin{enumerate}
+        \item Если $G\ge K\ge G'$, то $K\normeq G$.
+        \item Если $K \normeq G$, то $K\ge G'$.
+    \end{enumerate}
+\end{theorem}
+\begin{proof}\lvm
+    \begin{enumerate}
+        \item $K/G'\normeq G/G'\Leftrightarrow K\normeq G$ по теореме~\ref{thm:second_izomorf}, но $G/G'$ - абелева.
+        \item Рассмотрим эпиморфизм $\pi : G \rightarrow G/K$. Тогда $G/K$ - абелева $\Leftrightarrow \{e\}=(\overline{G})'=\pi(G')$. Тоесть абелевость означает, что $K\ge G'$.
+    \end{enumerate}
+\end{proof}
+\begin{remark}
+    Тоесть коммутант - наименьшая подгруппа фактор по которой абелев.
+\end{remark}
+\begin{definition}
+    Пусть $G$ - группа, $M\subseteq G$, тогда нормальная подгруппа порожденная $M$ - это $<M>_{\text{норм}}=\cap_{H\normeq G, H\ge M} H$.\\
+    Иначе говоря это наименьшая нормальная подгруппа содержащая $M$.
+\end{definition}
+\begin{proposition}
+    $<M>_{\text{норм}}=<M^G>$, где $M^G=\{m^g: m\in M, g\in G\}$.
+\end{proposition}
+\begin{proof}
+    Ну пусть $<M>_{\text{норм}} = H$, $<M^G> = K$. $M\le H \Rightarrow M^G \le H \Rightarrow K\le H$. В обратную сторону $\varphi_g(K)=\varphi_g(<M^G>)=K$, а значит $K$ нормальна и содержит $M$.
+\end{proof}
+\begin{proposition}
+    Пусть $G=<M>$, тогда $G' = <[a,b]: a,b \in M>_{\text{норм}}$
+\end{proposition}
+\begin{proof}
+    Пусть $H=<[a,b]: a,b \in M>_{\text{норм}}$. Рассмотрим канонический эпиморфизм $\pi: G\rightarrow G/H$. Тогда $[\pi(a),\pi(b)]=\pi([a,b])=e$, тогда $\overline{G}=<\pi(M)>$, причем в $\pi(M)$ все элементы коммутируют друг с другом. Значит $\overline{G}$ - абелева, значит $H\ge G'$, но с другой стороны $H\le G'$.
+\end{proof}
+\begin{example}
+    $S_n=<(ij)>$, А значит $S_n' = <(ijk)>_{\text{норм}}$, Значит $S_n'=A_n$.
+\end{example}
+\begin{proposition}\label{lem:vzaim}
+    Пусть $H\normeq G$. Тогда $[G,H]$ - наименьшая нормальная подгруппа $K\normeq G$ такая, что $H/K\le Z(G/K)$.
+\end{proposition}
+\begin{proof}
+    $\overline H \le \overline G \Leftrightarrow \forall \overline h\in \overline H \forall \overline g \in \overline G [\overline h, \overline g]=e \Leftrightarrow \forall h\in H \forall g\in G [h,g]\in K$. Значит $K\ge [G,H]$
+\end{proof}
+\begin{remark}
+    $[G,H]$ - нормален, т.к. он сохраняется при всех внутренних автоморфихмах.
+\end{remark}
+\begin{remark}
+    Заметим, что $Z(G), G'$ - оба показывают по сути насколько группа близка к абелевой.
+\end{remark}
+\begin{deferreddetail}[Связь коммутанта и производной]{detail:diff}
+    Вспомним определение производной: это предел вот таких конечных разностей $\delta_hf(x)=f(x+h)-f(x)$. Рассмотрим действие группы на себя сопряжениями и запишем тоже самое $g\cdot x = gxg^{-1}$, $\delta_gx = (g\cdot x)x^{-1}=gxg^{-1}x^{-1}=[g,x]$.\\
+    Здесь эту аналогию можно продолжать очень долго:
+    \begin{enumerate}
+        \item Пусть $V$ конечномерное пространство, $f: \RR \rightarrow V$. Тогда $<f(x+h)-f(x)|x,h\in \RR> = <f'(x), x\in R$, тоесть подпространство поражденное производными совпадает с подпространством поражденным приращениями. В теории групп же $G'$ - подгруппа порожденная комутаторами - аналогами приращений.
+        \item $Z(G)$ - аналог констант, которые при дифференцировании переходят в 0.
+        \item Разрешимые группы - аналог многочленов.
+        \item Оказывается даже верен аналог правила лейбница $\delta_g(xy)=\delta_g(x)x\delta_g(y)x^{-1}$, или в форме коммутаторов $[g,xy]=[g,x]\cdot x[g,y]x^{-1}$.
+    \end{enumerate}
+    \textit{Здесь должна быть часть где происходит формализация этой аналогии, но я пока не настолько силен в алгебре.}
+\end{deferreddetail}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Разрешимые группы}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{definition}
+    Группа $G$ называется разрешимой, если $\exists n\in\NN : G^{(n)}=\{e\}$. Наименьшая такое $n$ называются ступенью разрешимости.
+\end{definition}
+\begin{proposition}
+    Пусть $G$ - группа, $K\normeq G$, тогда $G$ - разрешима $\Leftrightarrow K, G/K$ - разрешимы.
+\end{proposition}
+\begin{proof}
+    Если $G$ - разрешима, тогда $G^{(i)}\ge K^{(i)}$. Теперь пусть $\pi : G \rightarrow \overline G$ - канонический эпиморфизм, то $\pi(G')=\overline G'$, по индукции $\pi(G^{(n)})=\overline G^{(n)}$.\\
+    В обратную сторону: Пусть $s$-тый коммутант $\overline G$ тривиален и $t$-тый $G/K$ тоже тривиален. Тогда $\pi(G^{(t)})=\overline G ^{(t)}$ Значит $G^{t} \in \ker \pi = K$. Проведя аналогичные рассуждения получим, что $G^{(s+t)}$ тривиален. 
+\end{proof}
+\begin{corollary}
+    Если $A$ имеет ступень разрешимости $a$, $B$ имеет $b$, то $A\times B$ имеет ступень не выше $a+b$.
+\end{corollary}
+\begin{corollary}
+    Если $K_1, K_2 \normeq G$, причем они обе разрешимы, то $K_1K_2$ тоже разрешима.
+\end{corollary}
+\begin{proof}
+    Ну согласно предыдущему утверждению достаточно проверить разрешимость $K_1K_2/K_1\simeq K_2/(K_1\cap K_2)$, но $K_2$ - разрешима, а значит и  эта группа тоже.
+\end{proof}
+\begin{corollary}
+    В конечной $G$ есть максимальная по включению разрешимая нормальная подгруппа $K$, причем в $G/K$ нормальных разрешимых подгрупп нет.
+\end{corollary}
+\begin{proof}
+    Пусть $K_1, ..., K_n$ - все нормальные разрешимые подгруппы в $G$,  $K=K_1\cdot ... \cdot K_n$, $K$ - и есть необходимая подгруппа. Ну пусть $\overline H \normeq G/K$, тогда $\overline H =H/K$, $H\normeq G$, тогда $H$ - разрешима.
+\end{proof}
+\begin{theorem}
+    Для группы $G$ равносильны следующие утверждения:
+    \begin{enumerate}
+        \item $G$ - разрешима
+        \item В $G$ существует ряд подгрупп $G=G_0\ge G_1 \ge ... \ge G_n=\{e\}$, причем $\forall i \quad G_i\normeq G$ (такой ряд называется нормальным) и $G_{i-1}/G_{i}$ - абелева для всех $i = 1, ..., n$.
+        \item В $G$ существует ряд подгрупп $G=G_0\ge G_1 \ge ... \ge G_n=\{e\}$, причем $\forall i \in {1,..., n} \quad G_i\normeq G_{i-1}, \quad G_i/G_{i-1}$ - абелева.
+    \end{enumerate}
+\end{theorem}
+\begin{proof}\lvm
+    \begin{itemize}
+        \item $1\Rightarrow 2$: положим $G_i=G^{(i)}$.
+        \item $2\Rightarrow 3$: Любой нормальный ряд субнормален.
+        \item $3\Rightarrow 1$: Докажем, что $G^{(i)}\le G_i$. Будем вести индукцию:
+        \begin{itemize}
+            \item База: Ну база тривиальна ($i=0$).
+            \item Переход: Если $G^{(i-1)}\le G_{i-1}$, то из того, что $G_{i-1}/G_i$ - абелев $G_i\ge G_{i-1}'\ge g^{(i)}$.
+        \end{itemize}
+    \end{itemize}
+\end{proof}
+\begin{example}
+    $S_4 \revnormeq A_4 \revnormeq V_4 \revnormeq \{e\} \Leftrightarrow S_4$ - разрешима. 
+\end{example}
+\begin{proposition}
+    Любая $p$-группа разрешима.
+\end{proposition}
+\begin{proof}
+    Пусть $|G| = p^n$. У неё нетривиален центр, который является нормальной подгруппой, но центр тоже $p$-группа. Таким образом мы можем спускаться, понижая порядок, а для $n=0,1$ это тривиально.
+\end{proof}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Нильпотентные группы}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{definition}
+    Пусть $G$ - группа. Определим её нижний центральный ряд как $G_0=G, G_{i+1}=[G,G_i]$.
+\end{definition}
+\begin{definition}\label{def:nilp_1}
+    Группа $G$ называется нильпотентной, если $\exists n\in \NN$ такое, что $G_n=\{e\}$
+\end{definition}
+\begin{remark}
+    По индукции по $i$, $G_i\ge G^{(i)}$:\\
+    $G_{i+1}=[G,G_i]\ge[G_i,G_i]=G_i'\ge G^{(i+1)}$.
+    А значит нильпотентность сильнее разрешимости.
+\end{remark}
+\begin{definition}
+    Для группы $G$ определим верхний центральный ряд таким образом: $Z_0 =\{e\}$ если уже определена $Z_i$, то $Z(G/Z_i)=Z_{i+1}/Z_i$. 
+\end{definition}
+\begin{definition}\label{def:nilp_2}
+    Группа $G$ называется нильпотентной, если $\exists n\in \NN$ такое, что $Z_n=G$
+\end{definition}
+\begin{definition}
+    Ряд называется центральным, если $H_0=G$, $H_i\normeq G$,$H_i \le H_{i-1}$, $H_{i-1}/H_i\le Z(G/H_i)$.
+\end{definition}
+\begin{definition}\label{def:nilp_3}
+    Группа $G$ называется нильпотентной, если $\exists n\in \NN$ такое, что $H_n=G$
+\end{definition}
+\begin{theorem}\lvm
+    Следующие 3 условия эквивалентны:
+    \begin{enumerate}
+        \item $G$ - нильпотентна в смысле определения~\ref{def:nilp_1}
+        \item $G$ - нильпотентна в смысле определения~\ref{def:nilp_2}
+        \item $G$ - нильпотентна в смысле определения~\ref{def:nilp_3}
+    \end{enumerate}
+\end{theorem}
+\begin{proof}\lvm
+    \begin{itemize}
+        \item $(1),(2)\Rightarrow (3)$: Ряд из определения является центральным в силу~\ref{lem:vzaim}.
+        \item $(3)\Rightarrow (1),(2)$: Докажем, что $H_i\ge G_i, H_{n-i}\le Z_{i}$, из этого будет следовать условие. Проведем индукцию:
+        \begin{itemize}
+            \item База тривиальна.
+            \item Пусть теперь $H_i \ge G_i$ $H_i/H_{i+1}\le Z(G/H_{i+1})$ в силу~\ref{lem:vzaim}, а значит $H_{i+1}\ge[G,H_i]\ge G_{i+1}$. Пусть теперь $H_{n-i}\le Z_i$, $\overline G = G/H_{n-i}$, $\overline Z = Z_i/H_{n-i}$, $\overline H = H_{n-i-1}/H_{n-i} \le Z(\overline G)$. Тогда обозначим $Z(\overline G)=Y$. Рассмотрим $\pi: \overline G \rightarrow \overline G/\overline Z \simeq G/Z_i$, $\pi(\overline H)\le Z(\pi(\overline G))=Z_{i-1}/Z_i$. Значит $\overline H \le Z_{i+1}/H_{n-i}\Rightarrow H_{n-i-1}\le Z_{i+1}$.
+        \end{itemize}
+    \end{itemize}
+\end{proof}
+\begin{proposition}
+    Любая $p$-группа нильпотентна.
+\end{proposition}
+\begin{proof}
+    Если $G$ - $p$-группа, то если $Z_i\neq G$, то $G/Z_i$ - $p$-группа, а значит у неё нетривиальный центр и $Z_{i+1}\neq Z_{i}$.
+\end{proof}
+\begin{example}
+    $S_4$ - не нильпотентна т.к. её центр тривиален, но разрешима по доказаному ранее.
+\end{example}
+\begin{theorem}
+    Пусть $G$ - $p$-группа, $|G|=p^n$, тогда в $G$ есть подгруппы порядка $p^k$ для любого $k\le n$.
+\end{theorem}
+\begin{proof}
+    Будем вести индукцию по $n$.
+    \begin{itemize}
+        \item База тривиальна.
+        \item Пусть $Z=Z(G)$, он не тривиален, возьмём нетривиальный элемент $g$, $ord g = p^i$. Тогда у $g'=g^{p^{i-1}}$ порядок $p$, пусть $H = <g'>$, $H\normeq G$, как подгруппа центра. Тогда в $G/H$ есть подгруппы любого порядка $k$ по предположению, а значит если $L/H$ имеет порядок $k$, то $L$ имеет порядок $k+1$, а для $k=1$ утверждение уже доказано.
+    \end{itemize}
+\end{proof}
+\begin{remark}
+    Не трудно видеть, что $L\normeq G$.
+\end{remark}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Простые группы}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{definition}
+    Группа $G$ называется простой если у неё ровно 2 нормальные подгруппы ($\{e\}, G$).
+\end{definition}
+\begin{proposition}
+    Все абелевы простые группы имеют вид $\ZZ_p$ с простым $p$.
+\end{proposition}
+\begin{proof}
+    Ну рассмотрим произвольный неединичный элемент $g$ $<g>\normeq G$, значит во всех простых абелевых группах $<g>\simeq G$. Значит наша группа циклическая и у неё 2 варианта:
+    \begin{itemize}
+        \item $G=\ZZ$ - непроста.
+        \item $G=\ZZ_n$, при непростых $n=ab$ содержит нормальную подгруппу $\ZZ_a$, а при простых $p$ проста.
+    \end{itemize}
+\end{proof}
+\begin{lemma}\label{lem:sopr}
+    Пусть $G\revnormeq H$, $|G:H|=2$, $h\in H$, тогда если $C_g(h)\neq C_H(h)$, то $h^G=h^H$, иначе это объединение 2 классов сопряженности.
+\end{lemma}
+\begin{proof}
+    $|h^G|=|G:C_G(h)|=\frac{|G|}{|C_G(h)}|$, $|h^H|=|G:C_H(h)|=\frac{|G|}{|C_H(h)}|$, заметим, что $h^H\subseteq h^G$, $C_H(h)\le C_g(H) \Rightarrow |C_G(h)|=k|C_H(h)|$, тогда $|h^G|=\frac{2|H|}{k|C_H(h)|}=\frac{2}{k}|h^H|$, если $k=2$, то реализуется первый случай, а иначе реализуется 2.
+\end{proof}
+\begin{theorem}
+    $A_5$ - проста.
+\end{theorem}
+\begin{proof}
+    Пусть $A_5 \revnormeq H \neq \{e\}$. Тогда $H$ состоит из нескольких классов сопряженности в $A_5$. Воспользуемся этой леммой, чтобы понять какие в $A_5$ классы сопряженности:
+    \[
+    \begin{array}{c|c|c}
+        \text{Тип элемента} &
+        \text{Класс сопряжённости в } S_5 &
+        \text{Класс сопряжённости в } A_5
+        \\ \hline
+
+        e & \{e\} & |\{e\}|=1
+        \\ \hline
+
+        (123) &
+        \begin{gathered}
+            \{(ijk)\}\\
+            (45)\in C_{S_5}((123))
+        \end{gathered} &
+        |\{(ijk)\}|=\dfrac{5\cdot4\cdot3}{3}=20
+        \\ \hline
+
+        (12)(34) &
+        \begin{gathered}
+            \{(ij)(kl)\}\\
+            (12)\in C_{S_5}((12)(34))
+        \end{gathered} &
+        |\{(ij)(kl)\}|=\dfrac{10\cdot3}{2}=15
+        \\ \hline
+
+        (12345) &
+        \begin{gathered}
+            |\{(ijklm)\}|=\dfrac{5!}{5}=24\\
+            C_{S_5}((12345))=\langle(12345)\rangle
+            \subseteq A_5
+        \end{gathered} &
+        \begin{gathered}
+            |(12345)^{A_5}|=12\\
+            |(12354)^{A_5}|=12
+        \end{gathered}
+    \end{array}
+    \]
+    Тогда порядок $H$ - сумма мощностей вот этих штук. Давайте разбираться:
+    \begin{itemize}
+        \item Если взяли 20, то 1+20=21, до ровно 30 мы не добьём, значит 20 брать нельзя.
+        \item Если максимум взятый 15, то 15+1=16, если прибавить 15, то больше 30, если 12, то 28 - значит 15 брать нельзя.
+        \item 12+1=13, если добавить ещё 12, то получим 25, если добавить 15, то получим 28.
+    \end{itemize}
+    Значит $H$ может быть только 60.
+\end{proof}
+\begin{theorem}\label{thm:A_prime}
+    $A_n$ - простая при $n\ge 5$.
+\end{theorem}
+\begin{lemma}
+    Пусть $n\ge 6$, $A_n\revnormeq H \neq \{e\}$, $\exists \{e\}\neq \tau \in H : \exists i : \tau(i)=i$. 
+\end{lemma}
+\begin{proof}
+    Пусть $\sigma$ какой то неединичный элемент в $H$, и пусть для определенности $\sigma(1)=2$, Но тогда из четности перестановки $\exists i: \sigma(i)=j, i\neq j$, и так как $n\ge 6$ существуют ещё 2 индекса $k,l$ отличные от $1,2,i,j$. Рассмотрим перестановку $\sigma' = \sigma^{(jkl)}$. Она тоже лежит в $H$. $\sigma(1)=2, \sigma'(i)=l$. Рассмотрим $\tau = \sigma^{-1}\sigma'$, $\tau(1)=1$. 
+\end{proof}
+\begin{proof}[Доказательство теоремы~\ref{thm:A_prime}]
+    Будем проводить индукцию по $n$, базу мы уже доказали, докажем переход:\\
+    Пусть $n\ge 6$, $A_n\revnormeq H \neq \{e\}$. По лемме выше будем считать, что в $H$ есть перестановка с неподвижной точкой 1. Рассмотрим $\stab(1)=A_{n-1}$. Пусть $H_1=H\cap \stab(1) \normeq A_{n-1}$. Но $H_1$ нетривиальна, там есть та самая перестановка, а значит $H_1=A_{n-1}$, а значит $H_1$ содержит какой то тройной цикл, а значит и весь их класс сопряженности, т.е. все простые циклы. А они порождают всю $A_n$.
+\end{proof}
+\begin{corollary}
+    $A_n$ при $n\ge 5$ неразрешима.
+\end{corollary}
+\begin{remark}
+    Все конечные простые группы классифицированны. Кроме тех 2 серий, которые вы уже знаем есть ещё 16, а по мимо них ещё 26 исключений (спародических) групп.
+\end{remark}
+\begin{example}
+    $PSL_n(F) = SL_n(F)/Z(SL_n(F))$ - простые при $n\ge 3$ или $n=2$ и $|F|\ge 4$.
+\end{example}
+\begin{remark}
+    Желающим оставляется в качестве упражнения понять, что 
+    \begin{center}
+        $PSL_2(F_2)\simeq S_2$\\
+        $PSL_2(F_3)\simeq A_4$\\
+        $PSL_2(F_2)\simeq A_5$
+    \end{center}
+    Что в частности означает что эти серии могут пересекаться.
+\end{remark}
+\begin{example}
+    Примером бесконечной простой группы может послужить $SO_3$
+\end{example}
+\begin{remark}
+    $SO_3$ можно воспринимать как вращения $\RR_3$ вокруг оси.
+\end{remark}
+\begin{proof}
+    Пусть $g,x \in SO_3, g\neq e$, пусть $g$ вращение вокруг $l$ на угол $\alpha$ тогда если $l'=x^{-1}(l)$, $g^x=x^{-1}gx$ - это просто поворот вокруг $l'$ на угол $\alpha$. А значит $g^{SO_3}$ - это все вращения на угол $\alpha$. Рассмотрим $\{e\}\neq H \normeq SO_3$, Пусть $g$ нетривиальный элемент $H$, тогда $g^{SO_3}\subseteq H$, а значит $g^xg^{-1}\in H$, выбирая $l'$ сколь угодно близное к $l$ получаем вращение сколь угодно близкое к тождественному, т.е. вращение на скольугодно малый угол. Меня $l'$ непрерывно получаем, что в $H$ содержатся вращения на любой достаточно малый угол, а значит в $H$ из нормальности есть вращения на все углы из интервала $(0,\epsilon)$. А значит их степени дают вообще все вращения, а значит $H = SO_3$.
+\end{proof}
+\begin{remark}\lvm
+    \begin{itemize}
+        \item $SO_2$ - абелева и не проста.
+        \item $SO_{2n+1}$ - проста при $n\ge 1$
+        \item $SO_{2n}$ - не проста, но $SO_{2n}/Z(SO_{2n})$ - проста при $n\ge 3$
+        \item $SO_4$ - "очень не проста", там есть нормальная подгруппа сильно большая чем центр.
+    \end{itemize}
+\end{remark}

@@ -543,7 +543,21 @@
     Если $\varphi(g)=h$, то $\varphi^{-1}(\{h\})=g\operatorname{ker}\varphi=\operatorname{ker}\varphi\cdot g$.
 \end{proposition}
 \begin{proof}
-    TODO
+    Ну, пусть $a\in G$. Тогда
+    \[
+        \begin{aligned}
+            \varphi(a)=h &\Leftrightarrow \varphi(g^{-1}a)=e_H
+            \Leftrightarrow g^{-1}a\in\ker\varphi\\
+            &\Leftrightarrow a\in g\ker\varphi.
+        \end{aligned}
+    \]
+    Значит, $\varphi^{-1}(\{h\})=g\ker\varphi$. Абсолютно аналогично:
+    \[
+        \varphi(a)=h\Leftrightarrow \varphi(ag^{-1})=e_H
+        \Leftrightarrow ag^{-1}\in\ker\varphi
+        \Leftrightarrow a\in\ker\varphi\cdot g.
+    \]
+    Отсюда и получаем требуемое равенство.
 \end{proof}
 \begin{corollary}
     Пусть $G$, $H$ --- группы, $\varphi : G \rightarrow H$ --- гомоморфизм. Тогда:

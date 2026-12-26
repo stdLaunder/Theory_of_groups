@@ -123,6 +123,9 @@
 \begin{remark}
     Пусть есть 2 базиса $(e_1,\ldots,e_n), (e'_1,\ldots,e'_n)$. Тогда между ними есть матрица перехода: $(e'_1,\ldots,e'_n)= (e_1,\ldots,e_n)S, (e'_1,\ldots,e'_n)T = (e_1,\ldots,e_n)$, а значит $ST=E$, т.е. $S,T\in GL_n(\ZZ)$. Из формул крамера можно получить, что это равносильно тому, что $|S|=\pm1$.
 \end{remark}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Нормальная форма смита и представление абелевой группы}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{definition}
     Целочисленными элементарными матрицами называются целочисленные обратимые матрицы следующих преобразований:
     \begin{enumerate}
@@ -194,3 +197,74 @@
 \begin{proof}
     Пусть $A$ порождается  $n$ элементами, тогда пусть $\varphi$ - эпиморфизм из свободной, $H=\ker\varphi$. выберем согласованные базисы в $\ZZ^n$ и в $H$: $(e_1,\ldots,e_n)$ и $(u_1e_1,\ldots,u_ke_k)$. Тогда $\ZZ^n=<e_1>\oplus\ldots\oplus<e_n>$, $H=<u_1e_1>\oplus\ldots\oplus<u_ke_k>$, тогда $A\simeq\ZZ^n/H=<e_1>\oplus\ldots\oplus<e_n>/<u_1e_1>\oplus\ldots\oplus<u_ke_k>\oplus0\oplus\ldots\oplus0\simeq<e_1>/<u_1e_1>\oplus\ldots\oplus<e_k>/<u_ke_k>\oplus<e_{k+1}>/0\oplus\ldots=\ZZ_{u_1}\oplus\ldots\oplus\ZZ_{u_k}\oplus\ZZ^{n-k}$.
 \end{proof}
+\begin{lemma}
+    Пусть $n,k$ взаимнопростые натуральные числа, тогда $\ZZ_{nk}\simeq\ZZ_n\oplus\ZZ_k$.
+\end{lemma}
+\begin{proof}
+    $\ZZ_{nk}\ge H_1,H_2$, $H_1=n\ZZ_{nk}, H_2 = k\ZZ_{nk}$. Тогда $H_1\cap H_2=0$, а занчит наша группа действительно прямая сумма этих.
+\end{proof}
+\begin{corollary}
+    Любая конечная абелева группа $A$ имеет вид $A\simeq\ZZ_{p_1^{\alpha_1}}\oplus\ldots\oplus\ZZ_{p_k^{\alpha_k}}\oplus\ZZ^l$.
+\end{corollary}
+\begin{proof}
+    В полученном уже предствалении просто разложим $u_i$ на простые множители и применим предыдущую лемму.
+\end{proof}
+\begin{remark}
+    Одну и ту же группу зачастую можно разложить на прямую сумму подгрупп многими способами.
+\end{remark}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Единственность представления. Кручение.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{theorem}[Классификация конечнопорожденных абелевых групп]\label{thm:edin_kpag}
+    Любая конечная абелева группа $A$ имеет вид $A\simeq\ZZ_{p_1^{\alpha_1}}\oplus\ldots\oplus\ZZ_{p_k^{\alpha_k}}\oplus\ZZ^l$. При этом во всех таких разложениях $l$ одно и тоже и набор степеней простых чисел один и тот же с точностью до перестановки.
+\end{theorem}
+Мы уже доказали представимость, теперь поймем единсвенность. Для этого введем пару определений:
+\begin{definition}
+    Пусть $A$ - абелева группа. Её кручением называется множество её элементов конечного порядка. Обозначается $\Tor(A)$
+\end{definition}
+\begin{proposition}
+    $\Tor(A)\le A$.
+\end{proposition}
+\begin{proof}
+    Если $a,b\in \Tor$, $\exists n, k : na=kb=0 \Rightarrow nk(a+b)=0 \Rightarrow a+b \in \Tor$ и она не пуста т.к. там лежит 0.
+\end{proof}
+\begin{remark}
+    Для неабелевых групп это уже не всегда верно, например $SO_3$
+\end{remark}
+\begin{proposition}
+    Если $A$ абелева, то $\Tor(A/\Tor(A))=0$.
+\end{proposition}
+\begin{proof}
+    Ну пусть $a+\Tor(a)\in \Tor(A/\Tor(A))$, тогда $\exists n : na\Tor(A)$, а значит $\exists k: kna=0 \Rightarrow a\in \Tor(A)$.
+\end{proof}
+\begin{proposition}
+    Пусть $A\simeq\ZZ_{p_1^{\alpha_1}}\oplus\ldots\oplus\ZZ_{p_k^{\alpha_k}}\oplus\ZZ^l$, тогда $\Tor(A)\simeq\ZZ_{p_1^{\alpha_1}}\oplus\ldots\oplus\ZZ_{p_k^{\alpha_k}}\oplus0$
+\end{proposition}
+\begin{proof}
+    Пусть $H=\ZZ_{p_1^{\alpha_1}}\oplus\ldots\oplus\ZZ_{p_k^{\alpha_k}}\oplus0$, понятно, что $H\le \Tor(A)$, наоборот любой элемент $a\in \Tor$ имеет вид $h+x, h\in H, x\in \ZZ^l$, тогда $0=n(h+x)=nh+nx$, а значит $x=0$.
+\end{proof}
+\begin{proof}[Сведение~\ref{thm:edin_kpag} к случаю конечной группы]
+    Ну заметим, что кручение не зависит от выбора представления, а значит можно профакторизовать по $\Tor(A)$ и понять что ранг получившейся свободной абелевой группы не зависит от выбора представления.
+\end{proof}
+\begin{proof}[Сведение~\ref{thm:edin_kpag} к $p$-группам]
+    Ну пусть теперь $B=\Tor(A)$, ну поскольку $B$ абелева в ней все силовские подгруппы нормальные, а значит единственны. А значит группа раскладывается в прямое произведение своих силовских подгрупп.
+\end{proof}
+\begin{proof}[Доказательство~\ref{thm:edin_kpag} для $p$-групп]
+    Теперь пусть $C$ - абелева $p$-группа. Будем вести индукцию по порядку $C$.
+    \begin{itemize}
+        \item База для 1 тривиальна.
+        \item Пусть теперь $|C|=p^k$ рассмотрим подгруппу $pC\le C$. Тогда есть $C\simeq\ZZ_{p^{\alpha_1}}\oplus\ldots\oplus\ZZ_{p^{\alpha_t}}$, то $pC\simeq\ZZ_{p^{\alpha_1-1}}\oplus\ldots\oplus\ZZ_{p^{\alpha_t-1}}$, а значит $C/pC\simeq \ZZ_p\oplus\ldots\oplus\ZZ_p$. Но заметим, что $C/pC$ не зависит от выбора группы и значит мы востановили количество слагаемых в любой прямой сумме, представляющей $C$. Кроме того по предположению индукции к $pC$ мы можем восстановить этот набор с точностью до перестановки и нулевых элементов. Но общее количество слагаемых мы уже знаем, а значит можем восстановить и $C$.
+    \end{itemize}
+\end{proof}
+\begin{remark}
+    На самом деле и исходное разложение с $u_1,...,u_k$ востанавливается однозначно. Желающие могут проделать в качестве упражнения.
+\end{remark}
+\begin{corollary}
+    Пусть $A$ - к.п. абелева без кручения, тогда $A$ - свободная абелева группа.
+\end{corollary}
+\begin{corollary}
+    Пусть $F$ - поле, $G$ - конечная подгруппа $F^{*}$, тогда $G$ - циклическая.
+\end{corollary}
+\begin{remark}
+    В частности, если $|F|<\infty$, то $F^{*}$ - циклическая.
+\end{remark}

@@ -36,6 +36,30 @@
 \end{definition}
 \begin{example}\lvm
     \begin{itemize}
-        \item 
+        \item $\varphi : \ZZ \rightarrow \ZZ_n, \quad \varphi(a) = a + n\ZZ$ - гомоморфизм колец.
+        \item $\varphi : M_n(\mathbb F) \rightarrow M_{n+1}(\mathbb F)$, просто добавляющий строку и столбец из нулей - гомоморфизм колец.
     \end{itemize}
 \end{example}
+\begin{definition}
+    Пусть $\varphi : R \rightarrow S$ - гомоморфизм колец (алгебр). То его образом называется $\im f = \varphi(R)$, а ядром $\ker \varphi = \varphi^{-1}(0)$.
+\end{definition}
+\begin{definition}\lvm
+    Пусть $R$ - кольцо, тогда $I\subseteq R$ называется идеалом в $R$ (и обозначается $I\normeq R)$, если 
+    \begin{enumerate}
+        \item $I$ - подгруппа в $(R,+)$,
+        \item $\forall a\in R\quad aI,Ia\subseteq I$.
+    \end{enumerate}
+    Если $R$ это ещё и алгебра над $\mathbb F$, то $R$ - называется идеалом алгебры $R$, если $I$ ещё и подпространство в $R$.
+\end{definition}
+\begin{remark}
+    В алгебре с единицей её идеалы как кольца совпадают с её идеалами как алгебры.
+\end{remark}
+\begin{proposition}
+    Пусть $\varphi : R\rightarrow S$ - гомоморфизм колец (алгебр), тогда $\im varphi$ - подкольцо (подалгебра), $\ker \varphi$ - идеал в $R$ как в кольце (как в алгебре).
+\end{proposition}
+\begin{proof}\lvm
+    \begin{enumerate}
+        \item Ну $\varphi(a)+\varphi(b)=\varphi(a+b)$, $\varphi(a)\varphi(b)=\varphi(ab)$, $\varphi(-a)=-\varphi(a)$. А значит $\varphi$ - подкольцо. Для алгебр осталось воспользоваться аналогичным утверждением для гомоморфизмов.
+        \item 
+    \end{enumerate}
+\end{proof}

@@ -127,6 +127,50 @@
     \seq_gclear:N \g_ms_deferred_seq
   }
 }
+% Task book: an independent mode and a separate appendix for answers.
+\tl_new:N \g_ms_task_mode_tl
+\tl_gset:Nn \g_ms_task_mode_tl {hints}
+\seq_new:N \g_ms_tasks_seq
+\NewDocumentCommand{\TaskMode}{m}{
+  \str_case:nnF {#1} {
+    {statements}{\tl_gset:Nn \g_ms_task_mode_tl {statements}}
+    {hints}{\tl_gset:Nn \g_ms_task_mode_tl {hints}}
+    {solutions}{\tl_gset:Nn \g_ms_task_mode_tl {solutions}}
+  }{
+    \PackageError{ms}{Unknown~task~mode~'#1'}{Use~statements,~hints~or~solutions.}
+  }
+}
+% #1 is the problem label, #2 is the heading, #3 is the answer body.
+\cs_new_protected:Npn \ms_queue_task:nnn #1#2#3 {
+  \par\noindent
+  \hyperref[ms:task:#1]{#2~$\to$~стр.~\pageref*{ms:task:#1}}\par
+  \seq_gput_right:Nn \g_ms_tasks_seq {\ms_print_task:nnn{#1}{#2}{#3}}
+}
+\NewDocumentEnvironment{deferredhint}{m +b}{
+  \tl_if_eq:NnT \g_ms_task_mode_tl {hints}{
+    \ms_queue_task:nnn {#1}{Подсказка}{#2}
+  }
+}{}
+\NewDocumentEnvironment{deferredsolution}{m +b}{
+  \tl_if_eq:NnT \g_ms_task_mode_tl {solutions}{
+    \ms_queue_task:nnn {#1}{Решение}{#2}
+  }
+}{}
+\cs_new_protected:Npn \ms_print_task:nnn #1#2#3 {
+  \section*{#2~задачи~\ref*{#1}}
+  \phantomsection\label{ms:task:#1}
+  \noindent\hyperref[#1]{$\leftarrow$~К~условию~задачи}\par\medskip
+  #3\par
+}
+\NewDocumentCommand{\printdeferredtasks}{}{
+  \seq_if_empty:NF \g_ms_tasks_seq {
+    \tl_if_eq:NnTF \g_ms_task_mode_tl {solutions}
+      {\chapter{Решения~задач}}
+      {\chapter{Подсказки~к~задачам}}
+    \seq_map_inline:Nn \g_ms_tasks_seq {##1}
+    \seq_gclear:N \g_ms_tasks_seq
+  }
+}
 \ExplSyntaxOff
 % General mathematical notation (add subject-specific macros in macros.tex).
 \newcommand{\NN}{\mathbb N}

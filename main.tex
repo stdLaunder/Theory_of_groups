@@ -15,7 +15,11 @@
 \newif\ifonlylect
 
 \onlylectfalse
-%Если нужны только лекции Богданова заменить на \onlylecttrue
+% Если нужны только лекции Богданова, заменить на \onlylecttrue.
+
+% Задачник: statements --- только условия, hints --- с подсказками,
+% solutions --- с полными решениями (в приложении).
+\TaskMode{hints}
 
 \ifonlylect
     \RenewDocumentEnvironment{deferreddetail}{O{} m +b}{}{}
@@ -38,5 +42,6 @@
 \fi
 \appendix
 \printdeferred
+\printdeferredtasks
 % \input{chapters/appendix}
 \end{document}

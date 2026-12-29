@@ -12,13 +12,30 @@
 \hypersetup{pageanchor=true}
 \tableofcontents
 
-\input{chapters/00-Intro.tex}
-\input{chapters/01-starters.tex}
-\input{chapters/02-structure.tex}
-\input{chapters/03-free.tex}
-\input{chapters/04-structure2.tex}
-\input{chapters/05-tkip.tex}
+\newif\ifonlylect
 
+\onlylectfalse
+%Если нужны только лекции Богданова заменить на \onlylecttrue
+
+\ifonlylect
+    \RenewDocumentEnvironment{deferreddetail}{O{} m +b}{}{}
+    \input{chapters/00-Intro.tex}
+    \input{chapters/01-starters.tex}
+    \input{chapters/02-structure.tex}
+    \input{chapters/03-free.tex}
+    \input{chapters/04-structure2.tex}
+    \input{chapters/05-tkip.tex}
+    \input{chapters/06-bonus.tex}
+\else
+    \input{chapters/00-intro_new.tex}
+    \input{chapters/01-starters.tex}
+    \input{chapters/02-structure.tex}
+    \input{chapters/03-free.tex}
+    \input{chapters/04-structure2.tex}
+    \input{chapters/05-tkip.tex}
+    \input{chapters/06-bonus.tex}
+    \input{chapters/07-tasks.tex}
+\fi
 \appendix
 \printdeferred
 % \input{chapters/appendix}

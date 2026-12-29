@@ -1,5 +1,5 @@
 \chapter{Начала теории колец и полей}
-\section{Кольца и их гомоморфизмы}
+\section{Кольца и их гомоморфизмы. Часть 1.}
 \begin{definition}
     Кольцо - $(R,+,\cdot)$:
     \begin{itemize}
@@ -60,6 +60,55 @@
 \begin{proof}\lvm
     \begin{enumerate}
         \item Ну $\varphi(a)+\varphi(b)=\varphi(a+b)$, $\varphi(a)\varphi(b)=\varphi(ab)$, $\varphi(-a)=-\varphi(a)$. А значит $\varphi$ - подкольцо. Для алгебр осталось воспользоваться аналогичным утверждением для гомоморфизмов.
-        \item 
+        \item Поскольку $\varphi$ - гомоморфизм, ядро это подгруппа в нашей аддитивной группе. Теперь пусть $a\in R, b\in \ker$, тогда $\varphi(ab)=\varphi(a)\varphi(b)=\varphi(a)0=0.\Rightarrow a\ker\subseteq \ker$. Ну и в случае алгебр, осталось воспользоваться тем, что это подпространство. В обратную сторону аналогично.
     \end{enumerate}
 \end{proof}
+\begin{remark}
+    В $\mathbb F[x]$ не любая подгруппа - идеал. И даже не все подалгебры - идеалы (например $\mathbb F[x^2]$).
+\end{remark}
+\begin{remark}
+    Любое подкольцо (подалгеба) - образ какого то гомоморфизма.
+\end{remark}
+\begin{definition}
+    Пусть $R$ - кольцо, $I\normeq R$, $R/I$ - аддитивная факторгруппа, тогда введем умножение таким образом: $(a+I)(b+I)=ab+I$.
+\end{definition}\
+\begin{remark}
+    Проверим корректность: Пусть $a+I=a'+I$, $b+I=b'+I$, тогда $a-a', b-b'\in I$, $ab-a'b'=(a-a')b+a'(b-b')\Rightarrow ab-a'b'\in I$.
+\end{remark}
+\begin{proposition}
+    Пусть $R$ - кольцо, тогда для любого идеала $I$, $(R/I,+,\cdot)$ - кольцо, причем канонический эпиморфизм является эпиморфизмом колец.
+\end{proposition}
+\begin{proof}
+    Ну осталось проверить несколько понятных тождеств. Проверим одно, остальные аналогичны:\\
+    $(a+I)((b+I)+(c+I))=(a+I)((b+c)+I)=(a(b+c))+I=(ab+I)+(ac+I)=(a+I)(b+I)+(a+I)(c+I)$.\\
+    Ну и из тождеств понятно следует, что наш гомоморфизм - гомоморфизм колец.
+\end{proof}
+\begin{remark}
+    Если $R$ - алгебра, то $R/I$ - лин. пространство, а значит $R/I$ - алгебра, а наш эпиморфизм - эпиморфизм алгебр.
+\end{remark}
+\section{Факторпространства}
+\begin{definition}
+    Пусть $V$ - линейное пространство над $\mathbb F$, $U\le V$. Тогда $U$ - подгруппа и значит можно взять $V/U$ и определить структуру пространства: $\alpha(v+U)=\alpha v + U$.
+\end{definition}
+\begin{remark}
+    корректность при $\alpha = 0$ очевидна, а при $\alpha\neq 0$ это просто умножение этого множества на $\alpha$ и оно инвариантно отностельно выбора представителя. Аксиомы проверяются тривиально.
+\end{remark}
+\begin{proposition}
+    Система $u_1+U,\ldots,u_k+U$ - ЛНЗ в $V/U$ $\Leftrightarrow$ $(u_1,\ldots,u_k)$ - ЛНЗ в $V$ и $<u_1,\ldots,u_k>\cap U = 0$.
+\end{proposition}
+\begin{proof}
+    Независимость первой системы $\sum \alpha_i u_i + U = \sum \alpha_i(u_i+U) = U \Rightarrow \forall i\alpha_i=0$. Но это в точности равносильно контрапозиции второго условия, а значит после контрапозиции получаем необходимое.
+\end{proof}
+\begin{corollary}
+    Система $u_1+U,\ldots,u_k+U$ - базис в $V/U \Leftrightarrow (u_1,\ldots, u_k)$ - ЛНЗ, $<u_1,\ldots,u_k>\oplus U = V$ 
+\end{corollary}
+\begin{corollary}
+    $\dim V/U = \dim V - \dim U$
+\end{corollary}
+\subsection{Кольца и их гомоморфизмы. Часть 2}
+\begin{remark}
+    Ну и теперь стоит заметить, что если $R$ - алгебра, $I$ - идеал, то $R/I$ - факторкольцо, факторпространство, а значит на нем можно ввести структуру алгебры. И это мы назовем факторалгеброй.
+\end{remark}
+\begin{theorem}[Основная теорема о гомоморфизме колец]
+    Пусть $\varphi: R \rightarrow S$ - гомоморфизм колец (алгебр). Тогда $\im\varphi$ - подкольцо (подалгебра), $\ker\varphi \normeq R$ и $R/\ker\varphi \simeq \im\varphi$.
+\end{theorem}
